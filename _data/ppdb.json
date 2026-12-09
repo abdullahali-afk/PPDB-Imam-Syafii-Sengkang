@@ -135,11 +135,11 @@
       "catatan": "Informasi terkait biaya pendaftaran serta rekening pembayaran dapat dilihat pada halaman ini secara detail."
     },
     {
-      "isi": "Pada tahapan ini calon santri memilih jenjang sekolah yang ingin didaftar: SMP atau SMA.",
-      "judul": "Pemilihan Jenjang",
-      "tautan": "/profil.html",
-      "tombol": "Baca profil pesantren",
-      "catatan": ""
+      "isi": "Pada tahapan ini calon santri akan diberikan pilihan serta informasi terkait program (Program Tahfizh atau Program Takhassus) dan jenjang (SMP atau SMA) yang ingin didaftar, lalu menentukan pilihan.",
+      "judul": "Pemilihan Sekolah",
+      "tautan": "/profil.html#visi-misi-program",
+      "tombol": "Baca info program sekolah",
+      "catatan": "Sebelum memilih sekolah, mohon untuk membaca informasi terkait sekolah terlebih dahulu."
     },
     {
       "isi": "Pada tahapan ini calon santri diwajibkan untuk mengisi biodata sesuai dengan form yang telah disediakan. Harap untuk mengisi data tersebut dengan baik dan benar.",
