@@ -2,74 +2,86 @@
   "daftar": [
     {
       "foto": "",
-      "nama": "[Nama Kepala SMP]",
+      "nama": "Ahyan Assiddiq, S.H",
       "jabatan": "Kepala SMP",
+      "jenjang": "SMP",
       "kategori": "Guru"
     },
     {
       "foto": "",
-      "nama": "[Nama Kepala SMA]",
+      "nama": "Dendi Rahmat Setiawan, S.Pd.",
       "jabatan": "Kepala SMA",
+      "jenjang": "SMA",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Wakasek Kurikulum",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Wakasek Kesiswaan",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Ustadzah]",
       "jabatan": "Koordinator Tahfidz",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru Bahasa Arab",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru Matematika",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru Bahasa Inggris",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru IPA",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru Fiqih & Aqidah",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Guru]",
       "jabatan": "Guru Bahasa Indonesia",
+      "jenjang": "",
       "kategori": "Guru"
     },
     {
       "foto": "",
       "nama": "[Nama Ustadzah]",
       "jabatan": "Musyrif Asrama",
+      "jenjang": "",
       "kategori": "Tenaga Kependidikan"
     }
   ]
