@@ -32,13 +32,6 @@ description: "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang: 
   </div>
 </div></section>
 
-{%- assign pp = site.data.program_pendidikan -%}
-{%- if pp.daftar.size > 0 %}
-<section class="bg-hijau-muda" id="program"><div class="wadah">
-  {% include judul.html k="Program Pendidikan" t="Program SMP dan SMA" %}
-  <div class="grid g2">{% for p in pp.daftar %}{% include kartu-program.html p=p %}{% endfor %}</div>
-</div></section>
-{%- endif %}
 
 <section class="bg-putih"><div class="wadah">
   <div class="judul-baris"><div>{% include judul.html k="Kabar Sekolah" t="Berita Terbaru" kiri=true %}</div><a href="{{ '/berita.html' | relative_url }}" class="lihat">Selengkapnya →</a></div>
