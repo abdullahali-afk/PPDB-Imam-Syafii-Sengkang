@@ -1,4 +1,4 @@
-/* Portal Guru Imam Syafi’i Sengkang
+/* Portal Guru Imam As-Syafi’i Sengkang
  * Satu halaman, ramah HP, tetap jalan saat sinyal hilang:
  * semua data disimpan dulu di perangkat, lalu dikirim ke Supabase begitu online.
  * Tanpa konfigurasi/koneksi pertama kali → Mode Coba (data contoh, hanya di perangkat ini).
@@ -294,7 +294,7 @@
     const kepala = h('header', { class: 'kepala' },
       h('button', { class: 'tbl-ikon', type: 'button', 'aria-label': 'Buka menu', onclick: () => document.body.classList.add('laci-buka') }, ik('menu')),
       h('a', { class: 'merek', href: '#beranda' }, h('img', { src: '../assets/logo.png', alt: '', onerror: 'this.style.display="none"' }),
-        h('div', null, h('b', null, 'Portal Guru'), h('small', null, 'SMP-SMA Imam Syafi’i Sengkang'))),
+        h('div', null, h('b', null, 'Portal Guru'), h('small', null, 'Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang'))),
       elPil, pilPeriode,
       h('button', { class: 'avatar', type: 'button', 'aria-label': 'Akun', onclick: () => { location.hash = '#akun'; } }, inisial(S.nama)));
     const nav = h('nav');
@@ -365,7 +365,7 @@
   }
   function kop(judul) {
     return h('div', { class: 'kop' }, h('img', { src: '../assets/logo.png', alt: '' }),
-      h('div', null, h('b', null, "SMP-SMA Imam Syafi’i Sengkang"), h('small', null, judul)));
+      h('div', null, h('b', null, "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang"), h('small', null, judul)));
   }
   const ttd = (kota = 'Sengkang') => h('div', { class: 'ttd' }, h('div', null, kota + ', ' + fmtTglP(tglLokal()), h('br'), 'Guru Mata Pelajaran', h('div', { class: 'ruang' }), h('b', null, S.nama)));
 
@@ -503,7 +503,7 @@
   function kartuAjar(a, bawah, tombol) {
     const k = DB.data.kelas[a.kelas_id];
     return h('div', { class: 'kartu ajar' },
-      h('span', { class: 'lencana' }, ik('topi'), (k ? k.jenjang : '') + ' Imam Syafi’i Sengkang'),
+      h('span', { class: 'lencana' }, ik('topi'), (k ? k.jenjang : '') + ' Imam As-Syafi’i Sengkang'),
       h('h3', null, (a.kode ? a.kode + ' — ' : '') + a.mapel),
       h('div', { class: 'ket' }, 'Kelas ' + namaKelas(a.kelas_id) + ' · ' + siswaKelas(a.kelas_id).length + ' santri'),
       h('div', { class: 'pengajar' }, ik('orang'), h('span', null, h('b', null, 'Pengajar: '), namaGuru(a.guru_id))),
@@ -1099,7 +1099,7 @@
       : kosong('Belum ada kelas', 'Kelas dibuat oleh admin sekolah di Panel Admin → Pembagian Mengajar.'));
     ['SMP', 'SMA'].forEach(j => {
       const d = kls.filter(k => (k.jenjang || 'SMP') === j); if (!d.length) return;
-      isi.push(h('h3', { class: 'judul' }, j + ' Imam Syafi’i Sengkang'), h('div', { class: 'ubin-grid', style: 'grid-template-columns:repeat(auto-fill,minmax(220px,1fr))' }, d.map(k =>
+      isi.push(h('h3', { class: 'judul' }, j + ' Imam As-Syafi’i Sengkang'), h('div', { class: 'ubin-grid', style: 'grid-template-columns:repeat(auto-fill,minmax(220px,1fr))' }, d.map(k =>
         h('a', { class: 'kartu', href: '#kelas-' + k.id, style: 'text-decoration:none;color:inherit;display:flex;gap:12px;align-items:center' },
           h('span', { class: 'ik-ubin w-tosca', style: 'width:48px;height:48px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none' }, ik('santri')),
           h('div', null, h('b', { style: 'display:block' }, k.nama), h('small', { style: 'color:var(--abu)' }, siswaKelas(k.id).length + ' santri' + (k.wali ? ' · Wali: ' + namaGuru(k.wali) : '')))))));
@@ -1331,8 +1331,8 @@
       } catch (ex) { btn.disabled = false; btn.textContent = 'Masuk'; err.replaceChildren(h('div', { class: 'pesan galat' }, pesanGalat(ex))); }
     } }, medan('Email', email), medan('Password', pw), err, btn);
     app.replaceChildren(h('div', { class: 'masuk' }, h('div', { class: 'kotak-masuk' },
-      h('img', { src: '../assets/logo.png', alt: 'Logo Imam Syafi’i Sengkang' }), h('h1', null, 'Portal Guru'),
-      h('p', { class: 'sub' }, "SMP-SMA Imam Syafi’i Sengkang"), form,
+      h('img', { src: '../assets/logo.png', alt: 'Logo Imam As-Syafi’i Sengkang' }), h('h1', null, 'Portal Guru'),
+      h('p', { class: 'sub' }, "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang"), form,
       h('p', { class: 'contoh', style: 'text-align:center;margin:16px 0 0' }, 'Pakai akun yang sama dengan Panel Admin. Akun guru dibuat oleh admin sekolah. ', h('a', { href: '../admin/#lupa' }, 'Lupa password?')),
       h('p', { style: 'text-align:center;margin:10px 0 0;font-size:14px' }, h('a', { href: '?coba' }, 'Lihat mode coba tanpa akun')))));
   }

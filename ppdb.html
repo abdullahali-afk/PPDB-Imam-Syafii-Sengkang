@@ -1,11 +1,11 @@
 ---
 layout: default
 title: Info PPDB
-description: Informasi Penerimaan Peserta Didik Baru SMP dan SMA Imam Syafi’i Sengkang, Sengkang.
+description: Informasi Penerimaan Peserta Didik Baru SMP dan SMA Imam As-Syafi’i Sengkang.
 ---
 {%- assign s = site.data.sekolah -%}{%- assign d = site.data.ppdb -%}{%- include ppdb-tujuan.html -%}
 {% capture judulppdb %}Penerimaan Peserta Didik Baru {{ d.tahun_ajaran }}{% endcapture %}
-{% include hero.html judul=judulppdb sub="SMP-SMA Imam Syafi’i Sengkang" induk="PPDB" %}
+{% include hero.html judul=judulppdb sub="Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang" induk="PPDB" %}
 <section class="bg-putih" id="panduan"><div class="wadah">
   <p style="text-align:center;margin-bottom:14px"><span class="label" style="font-size:.9rem;padding:6px 16px">{{ d.status }}</span></p>
   <p class="ppdb-cta-atas"><a class="btn btn-emas" href="{{ pt_daftar | escape }}">📝 Daftar Online</a> <a class="btn btn-hijau" href="{{ pt_masuk | escape }}">🔐 Login Dashboard PPDB</a></p>
@@ -39,7 +39,7 @@ description: Informasi Penerimaan Peserta Didik Baru SMP dan SMA Imam Syafi’i 
 </div></section>
 
 <section class="bg-hijau-muda" id="kenapa"><div class="wadah">
-  {% include judul.html k="Kenapa Imam Syafi’i Sengkang" t="Alasan Memilih Kami" %}
+  {% include judul.html k="Kenapa Imam As-Syafi’i Sengkang" t="Alasan Memilih Kami" %}
   <div class="grid g3">{% for a in site.data.beranda.alasan.daftar %}<div class="kartu"><span class="no-bulat">{{ forloop.index }}</span><h3>{{ a.judul }}</h3><p>{{ a.isi }}</p></div>{% endfor %}</div>
 </div></section>
 

@@ -1,4 +1,4 @@
-/* Penyusun jadwal pelajaran otomatis — Imam Syafi’i Sengkang
+/* Penyusun jadwal pelajaran otomatis — Imam As-Syafi’i Sengkang
  * Aturan wajib (tidak pernah dilanggar):
  *   • satu guru tidak mengajar dua kelas pada jam yang sama (termasuk jadwalnya di program lain)
  *   • satu kelas tidak diisi dua pelajaran pada jam yang sama

@@ -11,8 +11,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-{%- comment -%}SEO: judul beranda memuat nama yang dicari orang ("Imam Syafi’i Sengkang"); halaman lain: "Judul | Imam Syafi’i Sengkang"{%- endcomment -%}
-{%- assign seo_singkat = s.nama_singkat | default: "Imam Syafi’i Sengkang" -%}
+{%- comment -%}SEO: judul beranda memuat nama yang dicari orang ("Imam As-Syafi’i Sengkang"); halaman lain: "Judul | Imam As-Syafi’i Sengkang"{%- endcomment -%}
+{%- assign seo_singkat = s.nama_singkat | default: "Imam As-Syafi’i Sengkang" -%}
 {%- assign seo_beranda = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign seo_beranda = true -%}{%- endif -%}
 {%- if seo_beranda -%}{%- assign seo_judul = seo_singkat | append: " | SMP-SMA Sengkang" -%}
 {%- elsif page.title -%}{%- assign seo_judul = page.title | append: " | " | append: seo_singkat -%}
@@ -46,7 +46,7 @@
       "@id": {{ '/#website' | absolute_url | jsonify }},
       "url": {{ '/' | absolute_url | jsonify }},
       "name": {{ seo_singkat | jsonify }},
-      "alternateName": [{{ s.nama_lengkap | jsonify }}, "SMP-SMA Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang"],
+      "alternateName": [{{ s.nama_lengkap | jsonify }}, "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang", "Imam As-Syafi’i Sengkang"],
       "inLanguage": "id",
       "publisher": { "@id": {{ '/#sekolah' | absolute_url | jsonify }} }
     },
@@ -54,7 +54,7 @@
       "@type": "School",
       "@id": {{ '/#sekolah' | absolute_url | jsonify }},
       "name": {{ s.nama_lengkap | jsonify }},
-      "alternateName": [{{ seo_singkat | jsonify }}, "SMP-SMA Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang"],
+      "alternateName": [{{ seo_singkat | jsonify }}, "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang", "Imam As-Syafi’i Sengkang", "Imam As-Syafi’i Sengkang"],
       "url": {{ '/' | absolute_url | jsonify }},
       "logo": {{ seo_logo | jsonify }},
       {%- if s.foto_sekolah and s.foto_sekolah != "" %}
@@ -119,7 +119,7 @@
 {%- include ppdb-tujuan.html %}
 <header class="kepala-situs"><div class="wadah nav">
   {%- comment -%}Logo & nama di kiri atas: Panel Admin → Logo & Nama Sekolah (_data/identitas.json){%- endcomment -%}
-  {%- assign idt_nama = idt.nama | default: "Imam Syafi’i Sengkang" -%}
+  {%- assign idt_nama = idt.nama | default: "Imam As-Syafi’i Sengkang" -%}
   {%- if idt_banner != "" %}
   <a href="{{ '/' | relative_url }}" class="logo logo-gambar"><img src="{{ idt_banner | relative_url }}" alt="{{ idt_nama | escape }}{% if idt.keterangan and idt.keterangan != "" %} · {{ idt.keterangan | escape }}{% endif %}"></a>
   {%- else %}
@@ -138,12 +138,12 @@
 {{ content }}
 </main>
 <footer><div class="wadah grid kaki">
-  <div><img src="{{ idt_logo | relative_url }}" alt="Logo {{ s.nama_singkat | default: 'Imam Syafi’i Sengkang' | escape }}" width="96" height="96" class="logo-kaki">
+  <div><img src="{{ idt_logo | relative_url }}" alt="Logo {{ s.nama_singkat | default: 'Imam As-Syafi’i Sengkang' | escape }}" width="96" height="96" class="logo-kaki">
     <p><b style="color:#fff">{{ s.nama_lengkap }}</b></p>
     <p style="margin-top:6px"><i>"{{ s.slogan }}"</i></p>
     <div class="sosmed" style="margin-top:14px">{% include sosmed.html %}</div></div>
   <div><h4>Link Cepat</h4><ul>
-    <li><a href="{{ '/profil.html' | relative_url }}">Tentang Imam Syafi’i Sengkang</a></li><li><a href="{{ '/sekolah.html' | relative_url }}">Program Pendidikan</a></li><li><a href="{{ '/galeri.html' | relative_url }}">Kehidupan Asrama</a></li><li><a href="{{ '/berita.html' | relative_url }}">Berita & Prestasi</a></li><li><a href="{{ '/download.html' | relative_url }}">Download</a></li></ul></div>
+    <li><a href="{{ '/profil.html' | relative_url }}">Tentang Imam As-Syafi’i Sengkang</a></li><li><a href="{{ '/sekolah.html' | relative_url }}">Program Pendidikan</a></li><li><a href="{{ '/galeri.html' | relative_url }}">Kehidupan Asrama</a></li><li><a href="{{ '/berita.html' | relative_url }}">Berita & Prestasi</a></li><li><a href="{{ '/download.html' | relative_url }}">Download</a></li></ul></div>
   <div><h4>Program & Jenjang</h4><ul>{% for p in site.data.program_pendidikan.daftar %}{% include program-url.html nama=p.nama %}<li><a href="{{ pu | relative_url }}">{{ p.nama }}{% if p.kampus != nil and p.kampus != "" %} ({{ p.kampus | remove: "Kampus " }}){% endif %}</a></li>{% endfor %}<li><a href="{{ '/sekolah.html#smp' | relative_url }}">SMP Islam Terpadu</a></li><li><a href="{{ '/sekolah.html#sma' | relative_url }}">SMA Islam Terpadu</a></li><li><a href="{{ '/ppdb.html' | relative_url }}">Penerimaan Peserta Didik Baru</a></li></ul></div>
   <div><h4>Temukan Kami</h4><ul>{% assign ft_lok = 0 %}{% for p in site.data.program_pendidikan.daftar %}{% if p.alamat != nil and p.alamat != "" %}{% assign ft_lok = ft_lok | plus: 1 %}<li>📍 <b>{{ p.nama | remove: "Program " }}:</b> {{ p.alamat }}</li>{% endif %}{% endfor %}{% if ft_lok == 0 %}<li>📍 <b>SMA:</b> {{ s.sma.alamat }}</li><li>📍 <b>SMP:</b> {{ s.smp.alamat }}</li>{% endif %}{% include kontak-wa.html gaya="daftar" %}<li>✉️ <a href="mailto:{{ s.email }}">{{ s.email }}</a></li><li>🕐 {{ s.jam_kantor }}</li></ul></div>
 </div><div class="hak">© {{ site.time | date: "%Y" }} {{ s.nama_lengkap }}</div></footer>

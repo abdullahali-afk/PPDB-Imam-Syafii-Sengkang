@@ -1,4 +1,4 @@
-// Service worker aplikasi Imam Syafi’i Sengkang.
+// Service worker aplikasi Imam As-Syafi’i Sengkang.
 // - Portal Guru (/guru/): tampilan disimpan di perangkat agar tetap terbuka saat offline
 //   (data guru disimpan sendiri oleh aplikasinya lalu disinkron ke Supabase saat online).
 // - Halaman lain: selalu dari internet; jika tidak ada koneksi tampil halaman "Tidak ada koneksi".

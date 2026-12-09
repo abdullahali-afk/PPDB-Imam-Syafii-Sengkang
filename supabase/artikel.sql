@@ -1,5 +1,5 @@
 -- =====================================================================
---  Menu Artikel (Imam Syafi’i Sengkang)
+--  Menu Artikel (Imam As-Syafi’i Sengkang)
 --  Menambahkan tabel artikel (tulisan, renungan, karya guru & santri, dengan foto),
 --  hak akses "Artikel" untuk peran yang sudah boleh menulis berita, dan menu
 --  "Artikel" di website (tepat setelah menu "Berita").

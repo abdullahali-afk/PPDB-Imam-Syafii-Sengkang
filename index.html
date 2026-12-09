@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Beranda
-description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PPDB) jenjang SMP dan SMA secara online di Sengkang, Kabupaten Wajo."
+description: "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PPDB) jenjang SMP dan SMA secara online di Sengkang, Kabupaten Wajo."
 ---
 {%- assign s = site.data.sekolah -%}{%- assign br = site.data.beranda -%}{%- assign d = site.data.ppdb -%}
 <section class="slider" aria-label="Banner utama">
@@ -23,9 +23,9 @@ description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PP
 </div></section>
 
 <section id="visi-misi"><div class="wadah vm">
-  <div class="foto vm-foto">{% if br.foto_visi and br.foto_visi != "" %}<img src="{{ br.foto_visi | relative_url }}" alt="Imam Syafi’i Sengkang">{% else %}{%- assign vm_logo = site.data.identitas.logo | default: "" | strip -%}{%- if vm_logo == "" or vm_logo == "/assets/logo.png" -%}{%- assign vm_logo = "/assets/logo-512.png" -%}{%- endif -%}<img src="{{ vm_logo | relative_url }}" alt="Logo Imam Syafi’i Sengkang" class="vm-logo">{% endif %}</div>
+  <div class="foto vm-foto">{% if br.foto_visi and br.foto_visi != "" %}<img src="{{ br.foto_visi | relative_url }}" alt="Imam As-Syafi’i Sengkang">{% else %}{%- assign vm_logo = site.data.identitas.logo | default: "" | strip -%}{%- if vm_logo == "" or vm_logo == "/assets/logo.png" -%}{%- assign vm_logo = "/assets/logo-512.png" -%}{%- endif -%}<img src="{{ vm_logo | relative_url }}" alt="Logo Imam As-Syafi’i Sengkang" class="vm-logo">{% endif %}</div>
   <div>
-    {% include judul.html k="Visi dan Misi" t="Visi & Misi Imam Syafi’i Sengkang" kiri=true %}
+    {% include judul.html k="Visi dan Misi" t="Visi & Misi Imam As-Syafi’i Sengkang" kiri=true %}
     <blockquote class="visi">{{ s.visi | remove: '"' }}</blockquote>
     <ol class="misi-nomor">{% for m in s.misi %}<li>{{ m }}</li>{% endfor %}</ol>
     {%- assign pp = site.data.program_pendidikan -%}
@@ -50,7 +50,7 @@ description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PP
   <div>
     <span class="label">{{ d.status }}</span>
     <h2>Info Penerimaan Peserta Didik Baru {{ d.tahun_ajaran }}</h2>
-    <p>SMP-SMA Imam Syafi’i Sengkang membuka pendaftaran santri baru jenjang SMP dan SMA. Kuota terbatas.</p>
+    <p>Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang membuka pendaftaran santri baru jenjang SMP dan SMA. Kuota terbatas.</p>
   </div>
   <div class="ppdb-tombol">
     {%- include ppdb-tujuan.html l="/ppdb.html#daftar" %}
@@ -74,9 +74,9 @@ description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PP
 {% endif %}
 
 <section class="bg-putih" id="alasan"><div class="wadah vm">
-  <div class="foto vm-foto">{% include media.html foto=br.alasan.foto ikon="🌙" alt="Santri Imam Syafi’i Sengkang" %}</div>
+  <div class="foto vm-foto">{% include media.html foto=br.alasan.foto ikon="🌙" alt="Santri Imam As-Syafi’i Sengkang" %}</div>
   <div>
-    {% include judul.html k="Alasan Memilih" t="Mengapa Imam Syafi’i Sengkang?" kiri=true %}
+    {% include judul.html k="Alasan Memilih" t="Mengapa Imam As-Syafi’i Sengkang?" kiri=true %}
     <div class="alasan">{% for a in br.alasan.daftar %}<div><span class="no">{{ forloop.index }}</span><div><h3>{{ a.judul }}</h3><p>{{ a.isi }}</p></div></div>{% endfor %}</div>
   </div>
 </div></section>
@@ -90,7 +90,7 @@ description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PP
 {%- assign vids = site.data.video.daftar -%}
 {% if vids.size > 0 %}
 <section id="video"><div class="wadah">
-  <div class="judul-baris"><div>{% include judul.html k="Dokumentasi" t="Imam Syafi’i Sengkang dalam Video" kiri=true %}</div><a href="{{ '/galeri.html#video' | relative_url }}" class="lihat">Semua Video →</a></div>
+  <div class="judul-baris"><div>{% include judul.html k="Dokumentasi" t="Imam As-Syafi’i Sengkang dalam Video" kiri=true %}</div><a href="{{ '/galeri.html#video' | relative_url }}" class="lihat">Semua Video →</a></div>
   <div class="grid video-grid"{% if vids.size == 1 %} style="max-width:860px;margin:0 auto;grid-template-columns:1fr"{% endif %}>{% for v in vids limit:3 %}{% include youtube.html url=v.url judul=v.judul %}{% endfor %}</div>
 </div></section>
 {% endif %}

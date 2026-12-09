@@ -1,5 +1,5 @@
 -- =====================================================================
---  Jumlah dibaca & dibagikan untuk Artikel dan Berita (Imam Syafi’i Sengkang)
+--  Jumlah dibaca & dibagikan untuk Artikel dan Berita (Imam As-Syafi’i Sengkang)
 --  Angka tampil di bawah setiap artikel/berita (👁 dibaca, ↗ dibagikan) dan di
 --  Panel Admin → Artikel / Berita. Jalankan SETELAH artikel.sql:
 --  Supabase → SQL Editor → New query → tempel semua isi file ini → Run.

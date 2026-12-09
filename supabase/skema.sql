@@ -1,5 +1,5 @@
 -- =====================================================================
---  Database panel admin Imam Syafi’i Sengkang (Supabase)
+--  Database panel admin Imam As-Syafi’i Sengkang (Supabase)
 --  Cara pakai: Supabase → SQL Editor → New query → tempel semua isi file
 --  ini → klik RUN. Aman dijalankan ulang.
 -- =====================================================================

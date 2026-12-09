@@ -1,5 +1,5 @@
 -- =====================================================================
---  Akun Tim Media (Imam Syafi’i Sengkang)
+--  Akun Tim Media (Imam As-Syafi’i Sengkang)
 --  Tim Media bisa mengedit isi website dan mengunggah foto/video/file,
 --  tetapi tidak bisa membuka data PPDB (pendaftar, nilai, berkas, tagihan).
 --  Jalankan SETELAH ppdb-online.sql: Supabase → SQL Editor → New query →

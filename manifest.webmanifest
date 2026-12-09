@@ -1,7 +1,7 @@
 {
-  "name": "Imam Syafi’i Sengkang",
-  "short_name": "Imam Syafi’i Sengkang",
-  "description": "Aplikasi SMP-SMA Imam Syafi’i Sengkang: PPDB online, panel guru, admin, dan penguji SPMB.",
+  "name": "Imam As-Syafi’i Sengkang",
+  "short_name": "Imam As-Syafi’i Sengkang",
+  "description": "Aplikasi Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang: PPDB online, panel guru, admin, dan penguji SPMB.",
   "lang": "id",
   "start_url": "aplikasi/",
   "scope": "./",

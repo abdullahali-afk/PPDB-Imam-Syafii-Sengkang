@@ -1,4 +1,4 @@
-/* Panel Admin Imam Syafi’i Sengkang — Supabase (login, peran & akses, isi website) */
+/* Panel Admin Imam As-Syafi’i Sengkang — Supabase (login, peran & akses, isi website) */
 (function () {
 'use strict';
 
@@ -114,7 +114,7 @@ function layarMasuk(...isi) {
   return h('div', { class: 'masuk' }, h('div', { class: 'kotak-masuk' },
     h('img', { src: '../assets/logo.png', alt: 'Logo' }),
     h('h1', null, 'Panel Admin'),
-    h('p', { class: 'kecil' }, 'SMP-SMA Imam Syafi’i Sengkang'),
+    h('p', { class: 'kecil' }, 'Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang'),
     ...isi));
 }
 
@@ -193,7 +193,7 @@ function kerangka(judul, sub, ...isi) {
   const cocok = (href) => rt === href || (href !== '#/' && rt.startsWith(href + '/'));
   const tautan = (href, ik, teks) => h('a', { href, class: cocok(href) ? 'aktif' : null }, h('span', null, ik), teks);
   const samping = h('aside', { class: 'samping' },
-    h('div', { class: 'merek' }, h('img', { src: '../assets/logo.png', alt: '' }), h('div', null, h('b', null, 'Imam Syafi’i Sengkang'), h('small', null, 'Panel Admin'))),
+    h('div', { class: 'merek' }, h('img', { src: '../assets/logo.png', alt: '' }), h('div', null, h('b', null, 'Imam As-Syafi’i Sengkang'), h('small', null, 'Panel Admin'))),
     tautan('#/', '🏠', 'Dasbor'));
   if (profil.peran !== 'menunggu') {
     const spmb = ['pendaftar', 'nilai_ppdb'];
@@ -1295,7 +1295,7 @@ async function panelGrupBaruPendaftar(x) {
   if (error) return null; // fitur belum dipasang di database
   const cocok = grupUntuk(data && data.grup, x);
   const hp = waLink(x.no_wa);
-  const pesan = 'Assalamu\'alaikum. Alhamdulillah, ananda ' + (x.nama || '') + ' (' + (x.nomor || '') + ') lulus Tes Tahap Akhir PPDB Imam Syafi’i Sengkang. Silakan bergabung ke Grup WhatsApp Santri Baru:\n'
+  const pesan = 'Assalamu\'alaikum. Alhamdulillah, ananda ' + (x.nama || '') + ' (' + (x.nomor || '') + ') lulus Tes Tahap Akhir PPDB Imam As-Syafi’i Sengkang. Silakan bergabung ke Grup WhatsApp Santri Baru:\n'
     + cocok.map(g => (g.nama ? g.nama + ': ' : '') + g.link).join('\n');
   return h('div', { class: 'panel' }, h('h3', null, '🎓 Grup WhatsApp Santri Baru'),
     h('p', null, x.gabung_santri_baru ? '✅ Calon santri sudah membuka link grup dari dashboard-nya.' : 'Calon santri belum membuka link grup. Tombol gabung sudah tampil otomatis di dashboard-nya.'),

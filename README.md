@@ -1,6 +1,6 @@
-# Aplikasi PPDB SMP-SMA Imam Syafi'i Sengkang
+# Aplikasi PPDB Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang
 
-Aplikasi Penerimaan Peserta Didik Baru (PPDB) online untuk **SMP-SMA Imam Syafi'i Sengkang**. Sistemnya disalin persis dari PPDB Online website SMP & SMA IT Darul Marhamah ABS (repo `SMP-SMA-IT-Darul-Marhamah-ABS`), dengan identitas sekolah, logo, dan alamat web sendiri. Kedua aplikasi terpisah: database, akun, dan data pendaftarnya tidak tercampur.
+Aplikasi Penerimaan Peserta Didik Baru (PPDB) online untuk **Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang**. Sistemnya disalin persis dari PPDB Online website SMP & SMA IT Darul Marhamah ABS (repo `SMP-SMA-IT-Darul-Marhamah-ABS`), dengan identitas sekolah, logo, dan alamat web sendiri. Kedua aplikasi terpisah: database, akun, dan data pendaftarnya tidak tercampur.
 
 - Website & info PPDB: https://abdullahali-afk.github.io/PPDB-Imam-Syafii-Sengkang/
 - **Calon santri** (buat akun, 10 langkah pendaftaran, pengumuman): `/pendaftaran/`
