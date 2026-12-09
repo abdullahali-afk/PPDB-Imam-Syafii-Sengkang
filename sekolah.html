@@ -17,8 +17,7 @@ description: Program SMP dan SMA Imam As-Syafi’i Sengkang.
   <div class="grid g2">
 {% assign jj = "smp,sma" | split: "," %}{% for id in jj %}{% assign j = s[id] %}
   <div class="jenjang" id="{{ id }}"><div class="kepala pola"><h3>{{ j.nama }}</h3><p>{{ j.keterangan }}</p></div><div class="badan">
-  <ul class="daftar"><li>Masa belajar 3 tahun ({% if id == "smp" %}kelas VII–IX{% else %}kelas X–XII{% endif %})</li><li>Target hafalan: {{ j.target_hafalan }}</li><li>Kurikulum Merdeka + Diniyah (aqidah, fiqih, hadits, bahasa Arab)</li><li>Tinggal di asrama dengan pembinaan musyrifah</li>
-  {%- if pp.daftar.size > 0 %}<li>Tersedia di: {% for p in pp.daftar %}{% include program-url.html nama=p.nama %}<a href="{{ pu | relative_url }}">{{ p.nama }}{% if p.kampus and p.kampus != "" %} ({{ p.kampus }}){% endif %}</a>{% unless forloop.last %} dan {% endunless %}{% endfor %}</li>{% endif %}
+  <ul class="daftar"><li>Masa belajar 3 tahun ({% if id == "smp" %}kelas VII–IX{% else %}kelas X–XII{% endif %})</li><li>Target hafalan: {{ j.target_hafalan }}</li><li>Kurikulum Merdeka + Diniyah (aqidah, fiqih, hadits, bahasa Arab)</li><li>Tinggal di asrama dengan pembinaan musyrif</li>
   <li>NPSN: {{ j.npsn }}</li><li>Akreditasi: {{ j.akreditasi }}</li><li>Kepala sekolah: {{ j.kepala_sekolah }}</li></ul>
   <p style="margin-top:16px"><a href="{{ '/ppdb.html' | relative_url }}" class="btn btn-hijau">Info Pendaftaran</a></p></div></div>
 {% endfor %}
