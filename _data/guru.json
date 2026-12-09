@@ -16,73 +16,94 @@
     },
     {
       "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Wakasek Kurikulum",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Wakasek Kesiswaan",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Ustadzah]",
-      "jabatan": "Koordinator Tahfidz",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru Bahasa Arab",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru Matematika",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru Bahasa Inggris",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru IPA",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru Fiqih & Aqidah",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Guru]",
-      "jabatan": "Guru Bahasa Indonesia",
-      "jenjang": "",
-      "kategori": "Guru"
-    },
-    {
-      "foto": "",
-      "nama": "[Nama Ustadzah]",
-      "jabatan": "Musyrif Asrama",
-      "jenjang": "",
+      "nama": "Ust.Dendi Rahmat Setiawan, S.Pd",
+      "jabatan": "wakasek Kurikulum",
+      "jenjang": "SMP & SMA",
       "kategori": "Tenaga Kependidikan"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Ahyan Assiddiq,S.H",
+      "jabatan": "wakasek Kesantrian dan Keasramaan",
+      "jenjang": "SMP & SMA",
+      "kategori": "Tenaga Kependidikan"
+    },
+    {
+      "foto": "",
+      "nama": "Ust.Muhammad Taslim,S.Pd",
+      "jabatan": "Koordinator Tahfidz",
+      "jenjang": "SMP & SMA",
+      "kategori": "Tenaga Kependidikan"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Ihsan Sumarno, S.A.P",
+      "jabatan": "wakasek UMUM",
+      "jenjang": "SMP & SMA",
+      "kategori": "Tenaga Kependidikan"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Akhmad Fauzi, B.A",
+      "jabatan": "Wkasek Bahasa",
+      "jenjang": "SMP & SMA",
+      "kategori": "Tenaga Kependidikan"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Abdullah, S.H",
+      "jabatan": "Guru Fiqih",
+      "jenjang": "SMP",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust.Dendi Rahmat Setiawan, S.Pd",
+      "jabatan": "Guru Fiqih",
+      "jenjang": "SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust.Baso Arsyadi, S.H",
+      "jabatan": "Guru Tajwid",
+      "jenjang": "SMP & SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust.Ahyan Assiddiq, S.H",
+      "jabatan": "Guru Tajwid",
+      "jenjang": "SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust.Fery Angriawan, S.Pd",
+      "jabatan": "Guru Bahasa Indonesia & Pendidikan Pancasila",
+      "jenjang": "SMP & SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Akhmad Fauzi, B.A",
+      "jabatan": "Guru Bahasa Arab",
+      "jenjang": "SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "Ust. Muhammad Ichfan Mahmud, S.H",
+      "jabatan": "Guru Bahasa Arab",
+      "jenjang": "SMP & SMA",
+      "kategori": "Guru"
+    },
+    {
+      "foto": "",
+      "nama": "",
+      "jabatan": "",
+      "jenjang": "",
+      "kategori": ""
     }
   ]
 }
