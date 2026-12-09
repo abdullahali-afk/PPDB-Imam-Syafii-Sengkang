@@ -1,0 +1,356 @@
+:root{--hijau:#076d45;--hijau-tua:#044a2f;--hijau-muda:#e4f4ea;--emas:#f07a3a;--merah:#c0392b;--teks:#2b2a2b;--abu:#66736c;--garis:#dfe6e2;--latar:#f4f6f5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--latar);color:var(--teks);font-size:15px;line-height:1.6}
+a{color:var(--hijau)}
+button,input,select,textarea{font:inherit}
+.memuat{display:grid;place-items:center;min-height:100vh;color:var(--abu)}
+/* Login */
+.masuk{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,var(--hijau),var(--hijau-tua))}
+.kotak-masuk{background:#fff;border-radius:12px;padding:32px 28px;width:min(400px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.kotak-masuk img{width:84px;height:84px;margin:0 auto 10px;display:block}
+.kotak-masuk h1{font-size:1.25rem;text-align:center;color:var(--hijau-tua)}
+.kotak-masuk .kecil{text-align:center;color:var(--abu);font-size:.85rem;margin-bottom:20px}
+.kotak-masuk form{display:grid;gap:12px}
+.kotak-masuk .tautan-bawah{display:flex;justify-content:space-between;margin-top:14px;font-size:.88rem;flex-wrap:wrap;gap:8px}
+.kotak-masuk .tautan-bawah a{cursor:pointer}
+label{display:block;font-weight:500;font-size:.88rem;margin-bottom:4px}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=number],input[type=url],select,textarea{width:100%;padding:9px 12px;border:1px solid #cdd7d2;border-radius:7px;background:#fff}
+input:focus,select:focus,textarea:focus,.editor-isi:focus{outline:2px solid var(--emas);border-color:transparent}
+textarea{min-height:80px;resize:vertical}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:7px;border:0;cursor:pointer;font-weight:600;text-decoration:none;background:var(--hijau);color:#fff;font-size:.9rem}
+.btn:hover{background:var(--hijau-tua)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-emas{background:var(--emas)}.btn-emas:hover{background:#d9652a}
+.btn-garis{background:#fff;color:var(--hijau);border:1px solid var(--hijau)}.btn-garis:hover{background:var(--hijau-muda)}
+.btn-merah{background:#fff;color:var(--merah);border:1px solid var(--merah)}.btn-merah:hover{background:#fdecea}
+.btn-kecil{padding:5px 10px;font-size:.8rem}
+.pesan{padding:10px 14px;border-radius:7px;font-size:.88rem}
+.pesan.info{background:var(--hijau-muda);color:var(--hijau-tua)}
+.pesan.galat{background:#fdecea;color:var(--merah)}
+.pesan.peringatan{background:#fff4e5;color:#8a4b0f}
+/* Shell */
+.kerangka{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.samping{background:var(--hijau-tua);color:#dfeee6;padding:18px 0;position:sticky;top:0;height:100vh;overflow-y:auto}
+.samping .merek{display:flex;gap:10px;align-items:center;padding:0 18px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.samping .merek img{width:42px;height:42px}
+.samping .merek b{display:block;color:#fff;font-size:.95rem;line-height:1.2}
+.samping .merek small{color:#a1d5b5;font-size:.72rem}
+.samping h4{font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:#8fbfa5;padding:14px 18px 4px}
+.samping a{display:flex;gap:10px;align-items:center;padding:8px 18px;color:#dfeee6;text-decoration:none;font-size:.9rem;border-left:3px solid transparent}
+.samping a:hover{background:rgba(255,255,255,.06)}
+.samping a.aktif{background:rgba(255,255,255,.1);border-left-color:var(--emas);color:#fff}
+.utama{min-width:0}
+.atas{background:#fff;border-bottom:1px solid var(--garis);padding:12px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.atas .siapa{font-size:.88rem;color:var(--abu)}
+.atas .siapa b{color:var(--teks)}
+.lencana{display:inline-block;background:var(--hijau-muda);color:var(--hijau-tua);font-size:.72rem;font-weight:600;padding:2px 9px;border-radius:99px;margin-left:6px}
+.burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--hijau)}
+.isi{padding:24px;max-width:1100px}
+.isi>h1{font-size:1.4rem;color:var(--hijau-tua);margin-bottom:4px}
+.isi>.sub{color:var(--abu);margin-bottom:20px;font-size:.9rem}
+.panel{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:1.05rem;color:var(--hijau-tua);margin-bottom:12px}
+.kisi{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.ubin{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:18px;text-decoration:none;color:var(--teks);display:flex;gap:12px;align-items:center}
+.ubin:hover{border-color:var(--hijau);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.ubin .ik{font-size:1.6rem}
+.ubin b{display:block;color:var(--hijau-tua)}
+.ubin small{color:var(--abu)}
+/* Form editor */
+.medan{margin-bottom:14px}
+.medan .ket{font-size:.78rem;color:var(--abu);margin-top:3px}
+.grup{border:1px solid var(--garis);border-radius:8px;padding:14px;background:#fafcfb}
+.grup>legend{font-weight:600;font-size:.88rem;color:var(--hijau-tua);padding:0 6px}
+.daftar-item{display:grid;gap:10px}
+.item{border:1px solid var(--garis);border-radius:8px;background:#fff}
+.item>.kepala-item{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#f2f6f4;border-radius:8px 8px 0 0;cursor:pointer}
+.item>.kepala-item .judul-item{flex:1;font-weight:500;font-size:.88rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item>.badan-item{padding:12px}
+.item.tutup>.badan-item{display:none}
+.item.tutup>.kepala-item{border-radius:8px}
+.ikon-btn{background:#fff;border:1px solid var(--garis);border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:.85rem}
+.ikon-btn:hover{border-color:var(--hijau)}
+.ikon-btn.hapus:hover{border-color:var(--merah);color:var(--merah)}
+.baris-teks{display:flex;gap:6px;margin-bottom:6px}
+.gambar-medan{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.gambar-medan .pratinjau{width:120px;height:80px;border-radius:6px;background:#eef2f0;display:grid;place-items:center;overflow:hidden;color:var(--abu);font-size:.75rem;flex-shrink:0}
+.gambar-medan .pratinjau img{width:100%;height:100%;object-fit:cover}
+.gambar-medan .kontrol{flex:1;min-width:200px;display:grid;gap:6px}
+.gambar-medan .pratinjau.utuh{width:min(100%,380px);height:96px;background:#fff;border:1px dashed var(--garis);padding:6px;display:flex;align-items:center;justify-content:center}
+.gambar-medan .pratinjau.utuh img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
+.unggah{position:relative;overflow:hidden;display:inline-block}
+.unggah input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.alat{display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid #cdd7d2;border-bottom:0;border-radius:7px 7px 0 0;background:#f6f8f7}
+.alat button{border:1px solid transparent;background:none;padding:3px 8px;border-radius:5px;cursor:pointer;font-size:.85rem}
+.alat button:hover{background:#fff;border-color:var(--garis)}
+.editor-isi{min-height:220px;padding:12px;border:1px solid #cdd7d2;border-radius:0 0 7px 7px;background:#fff}
+.editor-isi img{max-width:100%}
+.aksi-simpan{position:sticky;bottom:0;background:linear-gradient(transparent,var(--latar) 30%);padding:16px 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+/* Tabel */
+.tabel-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--garis);text-align:left;vertical-align:middle}
+th{background:#f2f6f4;font-weight:600;color:var(--hijau-tua);white-space:nowrap}
+td.tengah,th.tengah{text-align:center}
+.matriks th.putar{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:500;font-size:.78rem;padding:8px 4px;height:200px;white-space:nowrap}
+.status{font-size:.75rem;padding:2px 8px;border-radius:99px;font-weight:600}
+.status.ya{background:var(--hijau-muda);color:var(--hijau-tua)}
+.status.tidak{background:#eee;color:#777}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--hijau-tua);color:#fff;padding:10px 18px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:.3s;z-index:100;max-width:90vw}
+#toast.tampil{transform:translateX(-50%) translateY(0)}
+#toast.galat{background:var(--merah)}
+@media (max-width:860px){
+  .kerangka{grid-template-columns:1fr}
+  .samping{position:fixed;left:-270px;width:260px;z-index:50;transition:.25s;box-shadow:0 0 30px rgba(0,0,0,.3)}
+  .samping.buka{left:0}
+  .burger{display:block}
+  .isi{padding:16px}
+  .atas{padding:10px 16px}
+}
+.form-tambah{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end}
+.ket{font-size:.85rem;color:var(--abu)}
+.samping .merek div{min-width:0}
+/* Pendaftar PPDB */
+.ringkas-ppdb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.ringkas-ppdb div{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:12px 14px}
+.ringkas-ppdb b{display:block;font-size:1.5rem;color:var(--hijau-tua)}
+.ringkas-ppdb small{color:var(--abu)}
+.alat-ppdb{display:grid;grid-template-columns:220px 150px 1fr auto;gap:8px;margin-bottom:12px;align-items:center}
+.tabel-ppdb td,.tabel-ppdb th{vertical-align:top;white-space:nowrap}
+.tabel-ppdb td small{color:var(--abu)}
+.baris-klik{cursor:pointer}.baris-klik:hover td{background:#f4faf6}
+.lencana-st{display:inline-block;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:99px;background:#eef1ef;color:#555}
+.lencana-st.hijau{background:#e3f4ea;color:#0b5d3b}.lencana-st.biru{background:#e7f1fb;color:#1c4f74}
+.lencana-st.merah{background:#fdecea;color:#9b1c1c}.lencana-st.kuning{background:#fdf0e3;color:#8a3b10}
+.kepala-ppdb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kepala-ppdb small{display:block;color:var(--abu);font-size:.78rem}
+.kepala-ppdb b,.kepala-ppdb a{word-break:break-word}
+.kisi-status{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.data-ppdb{display:grid;grid-template-columns:minmax(160px,260px) 1fr;gap:6px 14px;margin:0 0 12px;font-size:.9rem}
+.data-ppdb dt{color:var(--abu)}.data-ppdb dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.data-ppdb.tanya{grid-template-columns:1fr}.data-ppdb.tanya dt{font-weight:600;color:var(--teks,#222)}.data-ppdb.tanya dd{margin-bottom:8px;padding-left:12px;border-left:3px solid var(--hijau-muda)}
+.grup-data h4{margin:10px 0 6px;color:var(--hijau-tua)}
+.baris-grup{display:grid;grid-template-columns:1fr 1.4fr 30px;gap:8px;margin-bottom:8px}
+@media(max-width:760px){.alat-ppdb,.baris-grup{grid-template-columns:1fr}.data-ppdb{grid-template-columns:1fr}.data-ppdb dt{margin-top:6px}}
+.alat-ppdb input,.alat-ppdb select,.baris-grup input{width:100%;padding:9px 12px;border:1px solid var(--garis);border-radius:8px;background:#fff}
+
+/* Nilai tes & rekap kelulusan */
+.tab-ppdb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;border-bottom:2px solid var(--garis)}
+.tab-ppdb a{padding:9px 16px;text-decoration:none;color:var(--abu);font-weight:600;font-size:.92rem;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab-ppdb a.aktif{color:var(--hijau-tua);border-bottom-color:var(--emas)}
+.tab-ppdb a:hover{color:var(--hijau)}
+.nav-pendaftar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.geser-pendaftar{display:flex;gap:14px;align-items:center;font-size:.9rem}
+.geser-pendaftar a{font-weight:600;text-decoration:none}
+.geser-pendaftar span{color:#b8c3bd}
+.geser-pendaftar small{color:var(--abu)}
+.form-nilai{display:grid;grid-template-columns:200px 1fr;gap:12px 18px;align-items:start;margin:14px 0}
+.label-nilai{font-weight:700;text-align:right;padding-top:9px}
+.isian-nilai{display:grid;gap:8px}
+.baris-isian{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.baris-isian input{flex:1;min-width:140px}
+.baris-isian input.pendek{flex:0 1 240px}
+.ket-nilai{font-weight:600;font-size:.9rem;color:var(--hijau-tua)}
+.form-nilai input.salah{border-color:var(--merah);outline-color:var(--merah);background:#fff5f4}
+.nilai-akhir{display:flex;gap:6px 14px;align-items:baseline;flex-wrap:wrap;background:var(--latar);border:1px solid var(--garis);border-radius:10px;padding:12px 16px}
+.nilai-akhir span{font-weight:600;color:var(--abu)}
+.nilai-akhir b{font-size:1.6rem;color:var(--hijau-tua)}
+.nilai-akhir small{color:var(--abu)}
+.nilai-akhir.lulus{background:#e9f7ef;border-color:#b6e2c8}
+.nilai-akhir.kurang{background:#fdf1ef;border-color:#f3c9c3}
+.atur-nilai summary{cursor:pointer;font-weight:700;color:var(--hijau-tua)}
+.atur-nilai[open] summary{margin-bottom:12px}
+.alat-nilai{grid-template-columns:repeat(2,minmax(130px,1fr)) minmax(150px,1.2fr) auto}
+.tombol-alat{display:flex;gap:6px}
+.massal-ppdb{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;background:#f6faf7;border:1px dashed #b6d8c4;border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.9rem}
+.massal-ppdb span{flex:1;min-width:220px}
+.massal-ppdb .btn[disabled]{opacity:.45;cursor:not-allowed}
+.tabel-nilai th{white-space:normal;vertical-align:bottom;min-width:56px;line-height:1.3}
+.tabel-nilai td:nth-child(2){white-space:normal;min-width:170px}
+.tabel-nilai th,.tabel-nilai td{padding:8px 7px}
+.tabel-nilai th:first-child{min-width:0;width:34px}
+.tabel-nilai .btn-kecil{padding:5px 9px}
+.aksi-simpan.aksi-biasa{position:static;background:none;padding-bottom:0}
+.tabel-nilai th.bisa-urut{cursor:pointer;user-select:none}
+.tabel-nilai th.bisa-urut:hover{color:var(--hijau)}
+.tabel-nilai th.aktif{color:var(--hijau-tua);background:#eef6f1}
+.tabel-nilai td.angka{text-align:center}
+.tabel-nilai td.akhir b{font-size:1.05rem}
+.tabel-nilai td.peringkat{font-weight:700;color:var(--abu);text-align:center}
+.tabel-nilai tr.memenuhi td{background:#effaf3}
+.tabel-nilai tr.kurang td{background:#fdf4f2}
+.tabel-nilai tr.memenuhi td.peringkat{color:var(--hijau)}
+.kosong-nilai{color:#b8c3bd}
+.belum-lengkap{display:block;color:#b45309;font-size:.72rem}
+.pilih-cepat{padding:5px 6px;border-radius:7px;font-size:.8rem;font-weight:600;width:auto}
+.pilih-cepat.st-lulus{background:#e3f4ea;color:#0b5d3b;border-color:#9fd3b6}
+.pilih-cepat.st-tidak_lulus{background:#fdecea;color:#9b1c1c;border-color:#f0b4ac}
+.pilih-cepat.st-cadangan{background:#fdf0e3;color:#8a3b10;border-color:#f2c49c}
+@media (max-width:760px){
+  .form-nilai{grid-template-columns:1fr;gap:4px}
+  .label-nilai{text-align:left;padding-top:8px}
+  .alat-nilai{grid-template-columns:1fr 1fr}
+}
+@media print{
+  .samping,.atas,.tab-ppdb,.atur-nilai,.alat-nilai,.massal-ppdb,.tabel-nilai td:last-child,.tabel-nilai th:last-child,.isi>.sub,.isi>.panel>.ket{display:none!important}
+  .kerangka{display:block!important}
+  .panel{border:0;padding:0}
+  .pilih-cepat{border:0;background:none!important;appearance:none;-webkit-appearance:none;padding:0;min-width:0}
+  .tabel-nilai tr.memenuhi td,.tabel-nilai tr.kurang td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .tabel-wrap{overflow:visible}
+}
+.alat-penguji{grid-template-columns:repeat(2,minmax(130px,1fr)) minmax(150px,1.4fr)}
+.tabel-penguji tr.lengkap td{background:#f3faf6}
+.tabel-penguji td.angka{text-align:center;font-weight:700}
+.tabel-nilai td.tidak-berlaku{color:#c3ccc7;background:repeating-linear-gradient(135deg,transparent 0 6px,#f3f5f4 6px 12px)}
+@media (max-width:760px){.alat-penguji{grid-template-columns:1fr 1fr}}
+/* Berkas syarat lulus (langkah 09) & tagihan */
+.syarat-baris{border:1px solid var(--garis);border-left:4px solid #d6dcd8;border-radius:10px;padding:12px 14px;margin-top:10px;background:#fff}
+.syarat-baris.st-menunggu{border-left-color:#4a90c2;background:#f7fbfe}
+.syarat-baris.st-diterima{border-left-color:var(--hijau)}
+.syarat-baris.st-ditolak{border-left-color:var(--merah)}
+.syarat-baris.lama{opacity:.75}
+.syarat-kepala{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.syarat-kepala small{color:var(--abu);font-weight:400}
+.syarat-info{font-size:.84rem;color:var(--abu);margin-top:4px}
+.syarat-tagihan{font-size:.86rem;margin-top:6px;padding:6px 10px;border-radius:7px;background:#fff4e5;color:#8a4b0f;display:inline-block}
+.syarat-tagihan.lunas{background:#e3f4ea;color:#0b5d3b}
+.syarat-aksi{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.syarat-form:not(:empty){margin-top:10px;padding:12px;border-radius:8px;background:#f6f8f7}
+.syarat-form label{display:block;font-size:.82rem;font-weight:600;margin-bottom:4px}
+.syarat-isian{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.syarat-isian input{flex:1;min-width:200px}
+.syarat-bayar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.syarat-bayar input{width:100%}
+.syarat-hasil{padding:8px 10px;border-radius:8px;background:#fff;border:1px dashed var(--garis)}
+.syarat-hasil small{display:block;color:var(--abu);font-size:.75rem}
+.syarat-hasil b.kurang{color:#8a4b0f}.syarat-hasil b.lunas{color:var(--hijau-tua)}
+.tabel-berkas th{white-space:normal;min-width:90px;font-size:.8rem;vertical-align:bottom}
+.tabel-berkas th:first-child{min-width:160px}
+.tabel-berkas tr.lengkap td{background:#f3faf6}
+.tabel-berkas td.angka{text-align:right}
+.atur-berkas .badan-item textarea{min-height:60px}
+@media(max-width:760px){.syarat-bayar{grid-template-columns:1fr}.syarat-kepala{flex-direction:column;gap:4px}}
+/* Pemisah data per program (Takhassus / Tahfizh) */
+.saklar-program{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.saklar-program button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:1px solid var(--garis);background:#fff;color:var(--hijau-tua);font-weight:600;font-size:.92rem;cursor:pointer}
+.saklar-program button:hover{border-color:var(--hijau)}
+.saklar-program button.aktif{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.saklar-program .jml{min-width:24px;padding:1px 8px;border-radius:99px;background:var(--hijau-muda);color:var(--hijau-tua);font-size:.8rem;text-align:center}
+.saklar-program button.aktif .jml{background:rgba(255,255,255,.22);color:#fff}
+.saklar-program .cek{font-size:.72rem;font-weight:600;padding:1px 8px;border-radius:99px;background:#fff4e5;color:#8a4b0f}
+@media(max-width:760px){.saklar-program button{flex:1 1 calc(50% - 8px);justify-content:space-between;padding:9px 12px;font-size:.86rem}}
+@media print{.saklar-program button:not(.aktif){display:none}.saklar-program button.aktif{background:none;color:#000;border:0;padding:0;font-size:1.1rem}.saklar-program .jml{display:none}}
+/* Link grup WA Santri Baru (per program & jenjang) */
+.baris-grup.baris-grup-baru{grid-template-columns:1fr 1.3fr minmax(140px,.8fr) minmax(110px,.6fr) 30px}
+.baris-grup select{width:100%;padding:9px 12px;border:1px solid var(--garis);border-radius:8px;background:#fff}
+@media(max-width:760px){.baris-grup.baris-grup-baru{grid-template-columns:1fr 1fr 30px;border-bottom:1px dashed var(--garis);padding-bottom:10px}.baris-grup.baris-grup-baru input{grid-column:1/-1}.baris-grup.baris-grup-baru select{padding:9px 6px;font-size:.85rem}}
+/* Daftar isi per program (fasilitas, ekstrakurikuler, unggulan, galeri, …) */
+.saklar-daftar{margin:4px 0 12px;min-width:0}
+.daftar-item{grid-template-columns:minmax(0,1fr)}
+.saklar-daftar button{padding:7px 12px;font-size:.85rem}
+.lencana-prog{flex:none;font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:99px;background:#eef1ef;color:#55635b;white-space:nowrap}
+.lencana-prog.lp-takhassus{background:#fdecdc;color:#9a4a12}
+.lencana-prog.lp-tahfizh{background:var(--hijau-muda);color:var(--hijau-tua)}
+.aksi-daftar{display:flex;gap:8px;flex-wrap:wrap}
+.kosong-daftar{padding:10px 0}
+/* Kotak alamat foto/file: terisi otomatis setelah unggah */
+.alamat-berkas[readonly]{background:#f4f6f5;color:var(--abu);font-size:.78rem}
+.galat-isian{color:#b91c1c}
+/* Judul tiap daftar (mis. Fasilitas, Ekstrakurikuler) dibuat jelas agar tidak tertukar */
+.medan-daftar>.label-daftar{font-size:1.02rem;color:var(--hijau-tua,#0b5d3b);padding-bottom:6px;border-bottom:2px solid #d8e6de;margin-bottom:10px}
+.medan-daftar+.medan-daftar{margin-top:22px}
+/* Item bersama yang hanya bisa dilihat akun berprogram */
+fieldset.badan-item.terkunci{border:0;margin:0;min-width:0;opacity:.75}
+.ket-kunci{font-size:.72rem;color:var(--abu);white-space:nowrap}
+.angka-stat{text-align:center;white-space:nowrap}
+.tanda-foto{display:inline-flex;align-items:center;flex-shrink:0;font-size:.72rem;font-weight:600;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:20px;padding:1px 8px;white-space:nowrap}
+.tanda-foto img{width:34px;height:24px;object-fit:cover;border-radius:4px;display:block}
+.tanda-foto:not(.kosong){padding:0;border:0;background:none}
+.item>.kepala-item .judul-item{min-width:70px}
+@media (max-width:600px){.tanda-foto .tf-teks{display:none}.tanda-foto.kosong{padding:1px 6px}}
+/* ---------- Bidang Kurikulum & jadwal ---------- */
+input[type=time]{padding:8px 10px;border:1px solid #cdd7d2;border-radius:7px;background:#fff;font:inherit}
+.kur-atas .saklar-program{margin-bottom:12px}
+.kur-periode{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.kur-periode>div{min-width:140px}.kur-periode .ket{flex:1;min-width:220px;margin:0}
+.kur-tab{margin-top:4px}
+.kur-baris{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.kur-baris h2{margin:0;flex:1;min-width:200px}.kur-baris select{width:auto;min-width:180px}
+.kur-pilih-kelas{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));margin-top:4px}
+.kur-pilih-kelas label{display:flex;gap:8px;align-items:center;font-weight:500;border:1px solid var(--garis);border-radius:7px;padding:7px 10px;cursor:pointer;margin:0}
+.kur-pilih-kelas label:has(input:checked){border-color:var(--hijau);background:var(--hijau-muda)}
+.kur-pilih-kelas small{display:block;color:var(--abu);font-weight:400;font-size:.74rem}
+.kur-jp{display:inline-block;font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.kur-jp.ok{background:var(--hijau-muda);color:var(--hijau-tua)}.kur-jp.kurang{background:#fff4e5;color:#8a4b0f}
+.kur-kosong{color:var(--abu);text-align:center;padding:18px}
+.kur-editor>td{background:#fafcfb}
+.kur-alat{display:flex;gap:8px;flex-wrap:wrap}
+.kur-seg{display:inline-flex;border:1px solid var(--garis);border-radius:8px;overflow:hidden}
+.kur-seg button{border:0;background:#fff;padding:8px 14px;font:inherit;font-size:.86rem;font-weight:600;color:var(--hijau-tua);cursor:pointer}
+.kur-seg button+button{border-left:1px solid var(--garis)}.kur-seg button.aktif{background:var(--hijau);color:#fff}
+.kur-ringkas{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kur-ringkas div{border:1px solid var(--garis);border-radius:10px;padding:10px 12px}.kur-ringkas b{display:block;font-size:1.3rem;color:var(--hijau-tua)}.kur-ringkas small{color:var(--abu)}
+.kur-ringkas .belum{border-color:#f3c77b;background:#fffaf0}.kur-ringkas .belum b{color:#8a4b0f}
+.kur-kurang ul{margin:6px 0 0 18px}.kur-kurang li{margin:3px 0}.kur-kurang small{display:block;opacity:.85}
+.kur-grid table{table-layout:fixed;min-width:640px}
+.kur-grid th,.kur-grid td{border:1px solid var(--garis);padding:6px;text-align:center;vertical-align:middle}
+.kur-grid thead th{position:sticky;top:0}
+.kur-jam{width:92px;text-align:left!important;background:#f7faf8}.kur-jam b{display:block;font-size:.82rem}.kur-jam small{color:var(--abu);font-weight:400;font-size:.72rem}
+.kur-isi{cursor:pointer;position:relative;font-size:.82rem;line-height:1.25}.kur-isi b{display:block;color:#1f2d26}.kur-isi small{color:#45534b}
+.kur-isi:hover,.kur-isi:focus{outline:2px solid var(--hijau);outline-offset:-2px}
+.kur-isi.terkunci{box-shadow:inset 0 0 0 2px #c9a227}.kur-isi.luar{cursor:default;color:var(--abu)}
+.kur-gembok{position:absolute;top:2px;right:4px;font-size:.7rem}
+.kur-kosong-sel{color:#b9c6bf;cursor:pointer;font-size:1.1rem}.kur-kosong-sel:hover,.kur-kosong-sel:focus{background:var(--hijau-muda);color:var(--hijau)}
+.kur-mati{background:repeating-linear-gradient(45deg,#f4f6f5,#f4f6f5 6px,#eceff0 6px,#eceff0 12px)}
+.kur-jeda td,.kur-jeda th{background:#fbf7ec;color:#8a6d1f;font-size:.74rem;padding:3px!important}
+.kur-induk{min-width:0!important}.kur-induk th,.kur-induk td{font-size:.74rem;padding:4px}
+.kur-hari{writing-mode:vertical-rl;transform:rotate(180deg);background:#f2f6f4;width:28px}
+.kur-hari-baru td,.kur-hari-baru th{border-top:2px solid var(--hijau)}
+.kur-jam-kecil{white-space:nowrap;color:var(--abu);width:78px}
+.kur-induk-isi b{display:block;font-size:.74rem}.kur-induk-isi small{font-size:.68rem;color:#45534b}.kur-induk-kosong{color:#c9d3ce}
+.kur-lapis{position:fixed;inset:0;background:rgba(10,30,20,.45);display:grid;place-items:center;z-index:200;padding:16px}
+.kur-dialog{background:#fff;border-radius:12px;max-width:520px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.kur-dialog h3{color:var(--hijau-tua);margin-bottom:10px}.kur-dialog p{margin:4px 0}
+.kur-dialog-aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;justify-content:flex-end}
+.kur-hari-cek{display:flex;gap:8px;flex-wrap:wrap}
+.kur-cek{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--garis);border-radius:8px;padding:7px 12px;cursor:pointer;margin:0}
+.kur-cek:has(input:checked){border-color:var(--hijau);background:var(--hijau-muda)}
+.kur-jml{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.kur-tabel-hari td.tengah,.kur-tabel-hari th.tengah{text-align:center}.kur-libur{background:#f4f6f5}
+.kur-tabel-hari input[type=checkbox]{width:18px;height:18px}
+.kur-komponen{display:grid;grid-template-columns:1fr 110px 30px;gap:8px;align-items:center;margin-bottom:6px}
+.kur-persen{display:flex;gap:4px;align-items:center}
+.kur-total{font-weight:600;font-size:.86rem;padding:4px 10px;border-radius:99px}.kur-total.ok{background:var(--hijau-muda);color:var(--hijau-tua)}.kur-total.salah{background:#fdecea;color:var(--merah)}
+.kur-kkm{display:inline-flex;gap:6px;align-items:center;margin:0 0 0 auto}
+@media(max-width:700px){.kur-komponen{grid-template-columns:1fr 90px 30px}.kur-kkm{margin-left:0}}
+@media print{.samping,.atas,.kur-atas,.kur-tab,.kur-panel-alat,.kur-kurang,.isi>.sub,#toast{display:none!important}.kerangka{display:block!important}.isi{padding:0!important}.isi>h1{display:none}
+  .kur-grid{break-inside:avoid;border:0;padding:0;margin-bottom:14px}.kur-kosong-sel{color:transparent}.kur-isi.terkunci{box-shadow:none}.kur-gembok{display:none}.tabel-wrap{overflow:visible!important}.kur-grid table{min-width:0}}
+.kur-waktu{display:inline-flex;align-items:center;gap:4px}.kur-waktu select.kur-jam-pilih{width:auto;min-width:64px;padding:7px 8px}
+.kur-tabel-jam td{vertical-align:middle}.kur-tabel-jam input[type=text]{min-width:150px}
+.kur-baris-ist td{background:#fbf7ec}.kur-label-ist{font-size:1.1rem}
+.kur-celah td{background:#f4f6f5;color:var(--abu);font-size:.78rem;padding:4px 10px!important}
+.kur-salah{color:var(--merah);font-weight:600}
+.kur-cepat{margin-top:14px;border:1px dashed var(--garis);border-radius:8px;padding:10px 12px}.kur-cepat summary{cursor:pointer;font-weight:600;color:var(--hijau-tua)}
+.kur-induk-isi,.kur-induk-kosong{cursor:pointer;position:relative}
+.kur-induk-isi:hover,.kur-induk-isi:focus{outline:2px solid var(--hijau);outline-offset:-2px}
+.kur-induk-isi.terkunci{box-shadow:inset 0 0 0 2px #c9a227}
+.kur-induk-kosong{color:#c9d3ce;font-size:1rem}.kur-induk-kosong:hover,.kur-induk-kosong:focus{background:var(--hijau-muda);color:var(--hijau)}
+.kur-cara{background:#f2f8f4;border-radius:8px;padding:8px 12px}
+@media print{.kur-induk-kosong{color:transparent}}
+.kur-santri-daftar ol{margin:0;padding-left:22px;max-height:300px;overflow:auto;border:1px solid var(--garis);border-radius:8px;padding:8px 8px 8px 30px}
+.kur-santri-daftar li{padding:4px 0;border-bottom:1px dashed var(--garis)}.kur-santri-daftar li:last-child{border-bottom:0}
+.kur-santri-daftar li{display:list-item}.kur-santri-daftar li>span{display:inline-block;width:calc(100% - 40px)}.kur-santri-daftar li small{color:var(--abu)}
+.kur-santri-daftar .ikon-btn{width:26px;height:26px;vertical-align:middle}
+.kur-dialog.kur-dialog-lebar{max-width:880px}
+.kur-tabel-unggah{max-height:52vh;overflow:auto}
+.kur-tabel-unggah td{font-size:13px;padding:6px 8px}
+.kur-baris-salah td{background:#fdecec}.kur-baris-salah td:last-child{color:#a12622}
+.kur-baris-lewat td{color:var(--abu)}
+.kur-bahaya{border-color:#f1b0ac}
+.kur-bahaya>summary{cursor:pointer;font-weight:700;color:#a12622}
+.kur-bahaya-isi{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.kur-bahaya-isi>div{border:1px solid #f4d0cd;border-radius:10px;padding:12px;background:#fff8f7}
+.kur-bahaya-isi .ket{margin:6px 0 10px}
+.kur-bahaya-isi>div.kur-bahaya-kosong{background:#f1f8f4;border-color:#cfe7d8}
+.kur-sudah{color:var(--hijau,#1e7a46);font-weight:600;margin:8px 0 0}
+.pesan.sukses{background:#eaf6ef;border-color:#bfe3cc;color:#14532d}
+.kur-yatim td{background:#fdecec}

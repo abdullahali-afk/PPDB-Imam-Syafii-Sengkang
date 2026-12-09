@@ -1,0 +1,18 @@
+---
+layout: default
+title: Galeri
+description: Galeri foto kegiatan, prestasi, dan fasilitas Program Tahfizh dan Program Takhassus SMP-SMA Imam Syafi’i Sengkang.
+---
+{% include hero.html judul="Galeri" sub="Dokumentasi kegiatan dan fasilitas sekolah" %}
+<section><div class="wadah">
+  {% include filter-program.html %}
+  <div class="filter"><button class="aktif" data-k="semua">Semua</button><button data-k="kegiatan">Kegiatan Santri</button><button data-k="prestasi">Prestasi</button><button data-k="fasilitas">Gedung & Fasilitas</button><button data-k="wisuda">Wisuda</button></div>
+  <div class="galeri">{% for g in site.data.galeri.daftar %}{% include program-kode.html v=g.program %}<figure data-k="{{ g.kategori }}" data-p="{{ pk }}">{% include media.html foto=g.foto ikon=g.ikon alt=g.judul %}{% include lencana-program.html %}<figcaption>{{ g.judul }}</figcaption></figure>{% endfor %}</div>
+</div></section>
+{%- assign vids = site.data.video.daftar -%}
+<section class="bg-putih" id="video"><div class="wadah">
+  {% include judul.html k="Video" t="Video Kegiatan Sekolah" %}
+  {% if vids.size > 0 %}<div class="grid g2">{% for v in vids %}{% include youtube.html url=v.url judul=v.judul %}{% endfor %}</div>
+  {% else %}<p style="text-align:center;color:var(--abu)">Belum ada video.</p>{% endif %}
+  {% if site.data.sekolah.sosmed.youtube != "" %}<p style="text-align:center;margin-top:24px"><a href="{{ site.data.sekolah.sosmed.youtube }}" class="btn btn-emas" target="_blank" rel="noopener">Kunjungi Channel YouTube</a></p>{% endif %}
+</div></section>

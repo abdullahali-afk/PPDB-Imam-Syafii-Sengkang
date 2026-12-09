@@ -1,0 +1,43 @@
+---
+layout: default
+title: Struktur Organisasi
+description: Bagan struktur organisasi SMP-SMA Imam Syafi’i Sengkang, dari yayasan hingga pimpinan setiap jenjang.
+---
+{% include hero.html judul="Struktur Organisasi" sub=site.data.sekolah.yayasan induk="Tentang Kami" %}
+{%- assign st = site.data.struktur.daftar -%}
+{%- capture bg_yayasan -%}{%- for o in st -%}{% include posisi-bagan.html o=o %}{%- if bt == "Yayasan" -%}{% include kartu-bagan.html o=o %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture bg_direktur -%}{%- for o in st -%}{% include posisi-bagan.html o=o %}{%- if bt == "Direktur" -%}{% include kartu-bagan.html o=o %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture bg_wadir -%}{%- for o in st -%}{% include posisi-bagan.html o=o %}{%- if bt == "Wakil Direktur" -%}{% include kartu-bagan.html o=o %}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign bg_jenjang = "SMP,SMA" | split: "," -%}
+{%- assign bg_tingkat = "Kepala Sekolah,Wakil Kepala Sekolah,Pembantu Kepala Sekolah" | split: "," -%}
+<section><div class="wadah">
+  {% include judul.html k="Bagan Organisasi" t="Dari Yayasan hingga Pimpinan Sekolah" %}
+  <div class="bagan">
+    <div class="bagan-kotak bagan-yayasan">
+      <div class="bagan-label">{{ site.data.sekolah.yayasan | default: "Yayasan" }}</div>
+      {% if bg_yayasan != "" %}<div class="bagan-isi">{{ bg_yayasan }}</div>{% endif %}
+    </div>
+    {%- comment -%} Direktur dan Wakil Direktur selalu tampil di bawah yayasan; bila belum diisi, tampil tempat kosong. {%- endcomment -%}
+    {%- if bg_direktur == "" -%}{%- capture bg_direktur -%}{% include kartu-bagan-kosong.html jabatan="Direktur" %}{%- endcapture -%}{%- endif -%}
+    {%- if bg_wadir == "" -%}{%- capture bg_wadir -%}{% include kartu-bagan-kosong.html jabatan="Wakil Direktur" %}{%- endcapture -%}{%- endif %}
+    <div class="bagan-garis"></div>
+    <div class="bagan-kotak"><div class="bagan-label">Direktur</div><div class="bagan-isi">{{ bg_direktur }}</div></div>
+    <div class="bagan-garis"></div>
+    <div class="bagan-kotak"><div class="bagan-label">Wakil Direktur</div><div class="bagan-isi">{{ bg_wadir }}</div></div>
+    {%- capture bg_cabang -%}
+    {%- for jj in bg_jenjang -%}
+      {%- capture bg_isi_jenjang -%}
+      {%- for tt in bg_tingkat -%}
+        {%- capture bg_kartu -%}{%- for o in st -%}{% include posisi-bagan.html o=o %}{%- if bt == tt -%}{%- if bj == jj or bj == "SMP & SMA" -%}{% include kartu-bagan.html o=o %}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+        {%- if bg_kartu != "" -%}<div class="bagan-garis"></div><div class="bagan-kotak"><div class="bagan-label">{{ tt }}</div><div class="bagan-isi">{{ bg_kartu }}</div></div>{%- endif -%}
+      {%- endfor -%}
+      {%- endcapture -%}
+      {%- if bg_isi_jenjang != "" -%}<div class="bagan-jenjang" id="bagan-{{ jj | downcase }}"><div class="bagan-judul-jenjang">{{ jj }} Islam Terpadu</div>{{ bg_isi_jenjang }}</div>{%- endif -%}
+    {%- endfor -%}
+    {%- endcapture -%}
+    {%- if bg_cabang != "" %}
+    <div class="bagan-garis"></div>
+    <div class="bagan-cabang">{{ bg_cabang }}</div>
+    {%- endif %}
+  </div>
+</div></section>

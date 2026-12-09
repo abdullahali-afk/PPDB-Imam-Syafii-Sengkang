@@ -1,0 +1,66 @@
+{
+  "unggulan": [
+    {
+      "isi": "Halaqah hafalan harian dengan target [minimal 5 juz SMP / 10 juz SMA] dan setoran rutin kepada musyrif.",
+      "ikon": "📖",
+      "judul": "Tahfidzul Qur'an"
+    },
+    {
+      "isi": "Penguasaan bahasa Arab aktif untuk memahami Al-Qur'an, hadits, dan kitab para ulama.",
+      "ikon": "🗣️",
+      "judul": "Bahasa Arab"
+    },
+    {
+      "isi": "Bimbingan langsung wudhu, shalat, dzikir, dan ibadah harian sesuai tuntunan sunnah.",
+      "ikon": "🕌",
+      "judul": "Praktik Ibadah"
+    },
+    {
+      "isi": "Menghafal hadits-hadits pilihan beserta penjelasan singkat dan pengamalannya.",
+      "ikon": "📜",
+      "judul": "Hafalan Hadits"
+    }
+  ],
+  "kurikulum": [
+    {
+      "isi": "Santri dibimbing memperbaiki bacaan (tahsin) lalu menambah hafalan secara bertahap dengan metode talaqqi dan murajaah terjadwal. Ujian tasmi' diadakan setiap semester.",
+      "ikon": "📖",
+      "judul": "Tahfidzul Qur'an & Tahsin"
+    },
+    {
+      "isi": "Pembelajaran nahwu, sharaf, dan percakapan sehari-hari, dilengkapi hari berbahasa Arab dan muhadharah.",
+      "ikon": "🗣️",
+      "judul": "Bahasa Arab Aktif"
+    },
+    {
+      "isi": "Mengkaji makna ayat-ayat yang dihafal agar hafalan disertai pemahaman dan pengamalan.",
+      "ikon": "📘",
+      "judul": "Tafsir Ringkas"
+    },
+    {
+      "isi": "Hafalan hadits arbain dan hadits adab, dipraktikkan dalam keseharian di sekolah dan asrama.",
+      "ikon": "📜",
+      "judul": "Hafalan Hadits & Adab"
+    },
+    {
+      "isi": "Mata pelajaran umum (Kurikulum Merdeka) tetap diajarkan lengkap sehingga lulusan siap melanjutkan ke jenjang berikutnya, negeri maupun swasta.",
+      "ikon": "🧪",
+      "judul": "Kurikulum Nasional"
+    }
+  ],
+  "keunggulan": [
+    {
+      "isi": "Kurikulum nasional dan kurikulum diniyah berjalan bersama dalam satu jadwal.",
+      "judul": "Kurikulum Terintegrasi."
+    },
+    {
+      "isi": "Pembiasaan adab harian: salam, berbakti kepada orang tua, dan menghormati guru.",
+      "judul": "Adab Sebelum Ilmu."
+    },
+    {
+      "isi": "Shalat berjamaah, dzikir pagi-petang, dan tilawah menjadi rutinitas setiap hari di asrama.",
+      "judul": "Lingkungan Islami."
+    }
+  ],
+  "biaya_ringan": "Uang pangkal dapat dicicil [3 kali] dalam setahun. Tersedia beasiswa untuk santri berprestasi dan penghafal Al-Qur'an. [Sesuaikan]"
+}

@@ -1,0 +1,25 @@
+{%- comment -%}
+Tujuan tombol Daftar/Login PPDB. Panel Admin → Info PPDB → "Alamat pendaftaran di web lain".
+Bila diisi (https://…), semua tombol Daftar & Login PPDB di website membuka alamat itu (pt_luar = true).
+Bila kosong, tombol memakai PPDB Online di website ini (/pendaftaran/).
+Hasil: pt_luar, pt_daftar, pt_masuk, pt_host. Dengan parameter l (alamat dari data, mis. menu atau
+langkah PPDB) hasilnya juga pt_l: alamat /pendaftaran… dan /ppdb.html#daftar diganti alamat web lain.
+{%- endcomment -%}
+{%- assign pt_x = site.data.ppdb.link_daftar | default: "" | strip -%}
+{%- assign pt_8 = pt_x | slice: 0, 8 | downcase -%}{%- assign pt_7 = pt_x | slice: 0, 7 | downcase -%}
+{%- assign pt_luar = false -%}
+{%- if pt_x contains " " or pt_x contains '"' or pt_x contains "<" -%}{%- assign pt_x = "" -%}{%- endif -%}
+{%- if pt_8 == "https://" or pt_7 == "http://" -%}{%- if pt_x.size > 10 -%}{%- assign pt_luar = true -%}{%- endif -%}{%- endif -%}
+{%- if pt_luar -%}
+  {%- assign pt_daftar = pt_x -%}{%- assign pt_masuk = pt_x -%}
+  {%- assign pt_host = pt_x | split: "://" | last | split: "/" | first -%}
+{%- else -%}
+  {%- assign pt_daftar = '/pendaftaran/#daftar' | relative_url -%}{%- assign pt_masuk = '/pendaftaran/' | relative_url -%}{%- assign pt_host = "" -%}
+{%- endif -%}
+{%- if include.l -%}
+  {%- assign pt_l = include.l | strip -%}
+  {%- assign pt_l1 = pt_l | slice: 0, 1 -%}{%- assign pt_l12 = pt_l | slice: 0, 12 -%}
+  {%- if pt_luar and pt_l12 == "/pendaftaran" -%}{%- assign pt_l = pt_x -%}
+  {%- elsif pt_luar and pt_l == "/ppdb.html#daftar" -%}{%- assign pt_l = pt_x -%}
+  {%- elsif pt_l1 == "/" -%}{%- assign pt_l = pt_l | relative_url -%}{%- endif -%}
+{%- endif -%}

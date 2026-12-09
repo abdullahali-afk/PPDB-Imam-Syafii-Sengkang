@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdullahali-afk.github.io/PPDB-Imam-Syafii-Sengkang/sitemap.xml

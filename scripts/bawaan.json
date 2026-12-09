@@ -1,0 +1,131 @@
+{
+  "ppdb": {
+    "langkah": [
+      {
+        "judul": "Buat Akun",
+        "isi": "Calon santri diharapkan untuk membuat akun terlebih dahulu agar dapat login ke dalam sistem PPDB. Pada tahapan ini pastikan untuk menggunakan email aktif, karena kode verifikasi untuk pengaktifan akun akan dikirimkan melalui email.",
+        "catatan": "",
+        "tombol": "Buat akun sekarang",
+        "tautan": "/pendaftaran/#daftar"
+      },
+      {
+        "judul": "Login",
+        "isi": "Setelah calon santri membuat dan melakukan verifikasi akun, maka calon santri diharapkan untuk login ke dalam sistem PPDB.",
+        "catatan": "",
+        "tombol": "Login ke dashboard PPDB",
+        "tautan": "/pendaftaran/"
+      },
+      {
+        "judul": "Pembayaran Registrasi",
+        "isi": "Setelah login, calon santri terlebih dahulu harus melakukan pembayaran untuk biaya registrasi PPDB dan kemudian mengunggah (upload) bukti pembayaran tersebut.",
+        "catatan": "Informasi terkait biaya pendaftaran serta rekening pembayaran dapat dilihat pada halaman ini secara detail.",
+        "tombol": "Lihat biaya & rekening",
+        "tautan": "#biaya"
+      },
+      {
+        "judul": "Pemilihan Sekolah",
+        "isi": "Pada tahapan ini calon santri akan diberikan pilihan serta informasi terkait program (Program Tahfizh atau Program Takhassus) dan jenjang (SMP atau SMA) yang ingin didaftar, lalu menentukan pilihan.",
+        "catatan": "Sebelum memilih sekolah, mohon untuk membaca informasi terkait sekolah terlebih dahulu.",
+        "tombol": "Baca info program sekolah",
+        "tautan": "/profil.html#visi-misi-program"
+      },
+      {
+        "judul": "Pengisian Biodata",
+        "isi": "Pada tahapan ini calon santri diwajibkan untuk mengisi biodata sesuai dengan form yang telah disediakan. Harap untuk mengisi data tersebut dengan baik dan benar.",
+        "catatan": "",
+        "tombol": "",
+        "tautan": ""
+      },
+      {
+        "judul": "Pengisian Berkas Wawancara",
+        "isi": "Pada tahapan ini calon santri akan diberikan form wawancara terkait informasi calon santri, orang tua ataupun wali santri.",
+        "catatan": "",
+        "tombol": "",
+        "tautan": ""
+      },
+      {
+        "judul": "Join Group WA",
+        "isi": "Setelah mengisi data wawancara, silakan lanjut join group untuk mengetahui informasi-informasi seputar pondok dan tes.",
+        "catatan": "",
+        "tombol": "",
+        "tautan": ""
+      },
+      {
+        "judul": "Tes/Seleksi Offline Tahap Awal",
+        "isi": "Pada tahapan ini calon santri akan mengikuti tes tertulis & kesehatan. Tes tertulis yang dimaksudkan di sini terkait tentang kemampuan dalam membaca dan menghafal Al-Qur'an, akademik, atau pemahaman calon santri tentang Islam.",
+        "catatan": "",
+        "tombol": "",
+        "tautan": ""
+      },
+      {
+        "judul": "Tes Tahap Akhir",
+        "isi": "Pada tahap ini dilakukan pemeriksaan hasil kesehatan dan wawancara, tetapi hanya untuk calon santri yang lulus Tes Tahap Awal. Akan ada lampiran surat hasil kesehatan yang diminta sesuai dengan yang telah disepakati oleh pondok; hal ini ditujukan untuk menghindari adanya penyakit yang dapat mengganggu di dalam pondok/sekolah. Selain itu, akan ada wawancara calon santri dan orang tua calon santri.",
+        "catatan": "",
+        "tombol": "",
+        "tautan": ""
+      },
+      {
+        "judul": "Pengumuman Kelulusan",
+        "isi": "Pada tahap ini calon santri akan menerima informasi kelulusan pada dashboard masing-masing di dalam sistem aplikasi PPDB. Sehingga untuk mengetahui kelulusan, calon santri wajib untuk login ke dalam sistem PPDB agar dapat mengetahui pengumuman kelulusan tersebut.",
+        "catatan": "",
+        "tombol": "Cek pengumuman di dashboard",
+        "tautan": "/pendaftaran/"
+      }
+    ],
+    "online": {
+      "dibuka": true,
+      "biaya_registrasi": "",
+      "info_bayar": "Transfer biaya registrasi ke rekening di bawah ini, lalu unggah foto atau scan bukti transfer. Panitia akan memeriksa bukti pembayaran Anda.",
+      "info_tes_awal": "Jadwal dan tempat Tes Tahap Awal (tes tertulis & kesehatan) diumumkan oleh panitia melalui grup WhatsApp calon santri.",
+      "info_tes_akhir": "Tes Tahap Akhir hanya untuk calon santri yang lulus Tes Tahap Awal: pemeriksaan hasil kesehatan serta wawancara calon santri dan orang tua calon santri. Unggah surat hasil pemeriksaan kesehatan di bawah ini.",
+      "info_lulus": "Selamat! Ananda dinyatakan LULUS seleksi PPDB. Silakan melakukan daftar ulang sesuai jadwal dan ketentuan yang diumumkan panitia.",
+      "pertanyaan_wawancara": [
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Apa alasan ananda ingin bersekolah di Imam Syafi'i Sengkang?"
+        },
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Siapa yang paling mendorong ananda untuk mondok?"
+        },
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Bagaimana kebiasaan shalat lima waktu ananda di rumah?"
+        },
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Bagaimana kemampuan membaca Al-Qur'an ananda, dan berapa juz hafalan ananda saat ini?"
+        },
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Apa cita-cita ananda?"
+        },
+        {
+          "bagian": "Calon santri",
+          "pertanyaan": "Apakah ananda siap tinggal di asrama dan mengikuti seluruh peraturan pondok?"
+        },
+        {
+          "bagian": "Orang tua / wali",
+          "pertanyaan": "Apa harapan Bapak/Ibu setelah ananda bersekolah di Imam Syafi'i Sengkang?"
+        },
+        {
+          "bagian": "Orang tua / wali",
+          "pertanyaan": "Dari mana Bapak/Ibu mengetahui informasi tentang Imam Syafi'i Sengkang?"
+        },
+        {
+          "bagian": "Orang tua / wali",
+          "pertanyaan": "Apakah ananda memiliki riwayat penyakit atau kebutuhan khusus yang perlu diketahui pondok?"
+        },
+        {
+          "bagian": "Orang tua / wali",
+          "pertanyaan": "Apakah Bapak/Ibu bersedia mendukung program dan peraturan pondok (termasuk aturan penggunaan HP dan jadwal kunjungan)?"
+        },
+        {
+          "bagian": "Orang tua / wali",
+          "pertanyaan": "Apakah Bapak/Ibu sanggup memenuhi kewajiban biaya pendidikan sesuai ketentuan pondok?"
+        }
+      ]
+    },
+    "link_daftar": ""
+  }
+}

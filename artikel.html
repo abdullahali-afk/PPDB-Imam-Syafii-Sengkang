@@ -1,0 +1,11 @@
+---
+layout: default
+title: Artikel
+description: Artikel, renungan, dan karya tulis guru serta santri SMP-SMA Imam Syafi’i Sengkang.
+---
+{% include hero.html judul="Artikel" sub="Tulisan, renungan, dan karya guru serta santri" %}
+<section><div class="wadah">
+  {%- assign semua = site.artikel | sort: "date" | reverse -%}
+  {% if semua.size > 0 %}<div class="grid g3">{% for b in semua %}{% include kartu-berita.html b=b %}{% endfor %}</div>
+  {% else %}<p class="kosong-artikel">Belum ada artikel. Insya Allah segera hadir.</p>{% endif %}
+</div></section>

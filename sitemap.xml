@@ -1,0 +1,23 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- comment -%}
+Sitemap otomatis: setiap kali website dibangun, semua halaman, berita (_posts), dan artikel ikut terdaftar.
+Halaman dengan "noindex: true" atau "sitemap: false" di front matter tidak dimasukkan.
+{%- endcomment %}
+  <url><loc>{{ '/' | absolute_url }}</loc><lastmod>{{ site.time | date: '%Y-%m-%d' }}</lastmod><priority>1.0</priority></url>
+{%- for p in site.html_pages %}
+{%- if p.url == '/' or p.url == '/index.html' or p.noindex or p.sitemap == false %}{% continue %}{% endif %}
+{%- if p.url contains '/404' or p.url == '/cari.html' or p.url == '/cari' %}{% continue %}{% endif %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc></url>
+{%- endfor %}
+{%- for p in site.posts %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc><lastmod>{{ p.date | date: '%Y-%m-%d' }}</lastmod></url>
+{%- endfor %}
+{%- for p in site.artikel %}
+  <url><loc>{{ p.url | absolute_url | xml_escape }}</loc>{% if p.date %}<lastmod>{{ p.date | date: '%Y-%m-%d' }}</lastmod>{% endif %}</url>
+{%- endfor %}
+</urlset>

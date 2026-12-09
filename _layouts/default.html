@@ -1,0 +1,158 @@
+{%- assign s = site.data.sekolah -%}
+{%- assign idt = site.data.identitas -%}
+{%- comment -%}Hanya alamat gambar yang sah (https://…, /…, assets/…) yang dipakai{%- endcomment -%}
+{%- assign idt_banner = "" -%}{%- assign idt_logo = "/assets/logo.png" -%}
+{%- assign idt_x = idt.gambar_header | strip -%}{%- assign idt_4 = idt_x | slice: 0, 4 | downcase -%}{%- assign idt_1 = idt_x | slice: 0, 1 -%}
+{%- if idt_4 == "http" and idt_x contains "://" -%}{%- assign idt_banner = idt_x -%}{%- endif -%}{%- if idt_1 == "/" or idt_4 == "asse" -%}{%- assign idt_banner = idt_x -%}{%- endif -%}
+{%- assign idt_x = idt.logo | strip -%}{%- assign idt_4 = idt_x | slice: 0, 4 | downcase -%}{%- assign idt_1 = idt_x | slice: 0, 1 -%}
+{%- if idt_4 == "http" and idt_x contains "://" -%}{%- assign idt_logo = idt_x -%}{%- endif -%}{%- if idt_1 == "/" or idt_4 == "asse" -%}{%- assign idt_logo = idt_x -%}{%- endif -%}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- comment -%}SEO: judul beranda memuat nama yang dicari orang ("Imam Syafi’i Sengkang"); halaman lain: "Judul | Imam Syafi’i Sengkang"{%- endcomment -%}
+{%- assign seo_singkat = s.nama_singkat | default: "Imam Syafi’i Sengkang" -%}
+{%- assign seo_beranda = false -%}{%- if page.url == "/" or page.url == "/index.html" -%}{%- assign seo_beranda = true -%}{%- endif -%}
+{%- if seo_beranda -%}{%- assign seo_judul = seo_singkat | append: " | SMP-SMA Sengkang" -%}
+{%- elsif page.title -%}{%- assign seo_judul = page.title | append: " | " | append: seo_singkat -%}
+{%- else -%}{%- assign seo_judul = s.nama_lengkap -%}{%- endif -%}
+{%- assign seo_desk = page.description | default: page.ringkasan | default: s.deskripsi | strip_html | strip_newlines | escape -%}
+{%- assign seo_gambar = page.gambar | default: '/assets/logo-512.png' | absolute_url -%}
+<title>{{ seo_judul | strip_html }}</title>
+<meta name="description" content="{{ seo_desk }}">
+<meta property="og:title" content="{{ seo_judul | strip_html | escape }}">
+<meta property="og:description" content="{{ seo_desk }}">
+<meta property="og:image" content="{{ seo_gambar }}">
+<meta property="og:locale" content="id_ID">
+{%- assign url_kanonik = page.url | replace: '/index.html', '/' | absolute_url %}
+<link rel="canonical" href="{{ url_kanonik }}">
+<meta property="og:url" content="{{ url_kanonik }}">
+<meta property="og:type" content="{% if page.layout == 'post' or page.layout == 'artikel' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ s.nama_lengkap | escape }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_judul | strip_html | escape }}">
+<meta name="twitter:description" content="{{ seo_desk }}">
+<meta name="twitter:image" content="{{ seo_gambar }}">
+{%- if seo_beranda %}
+{%- capture seo_tel %}{% include wa-nomor.html n=s.telepon %}{% endcapture %}{%- assign seo_tel = seo_tel | strip -%}
+{%- assign seo_logo = '/assets/logo-512.png' | absolute_url -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": {{ '/#website' | absolute_url | jsonify }},
+      "url": {{ '/' | absolute_url | jsonify }},
+      "name": {{ seo_singkat | jsonify }},
+      "alternateName": [{{ s.nama_lengkap | jsonify }}, "SMP-SMA Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang"],
+      "inLanguage": "id",
+      "publisher": { "@id": {{ '/#sekolah' | absolute_url | jsonify }} }
+    },
+    {
+      "@type": "School",
+      "@id": {{ '/#sekolah' | absolute_url | jsonify }},
+      "name": {{ s.nama_lengkap | jsonify }},
+      "alternateName": [{{ seo_singkat | jsonify }}, "SMP-SMA Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang", "Imam Syafi’i Sengkang"],
+      "url": {{ '/' | absolute_url | jsonify }},
+      "logo": {{ seo_logo | jsonify }},
+      {%- if s.foto_sekolah and s.foto_sekolah != "" %}
+      "image": {{ s.foto_sekolah | jsonify }},
+      {%- endif %}
+      "description": {{ s.deskripsi | strip_html | jsonify }},
+      {%- if s.slogan and s.slogan != "" %}
+      "slogan": {{ s.slogan | jsonify }},
+      {%- endif %}
+      "email": {{ s.email | jsonify }},
+      {%- if seo_tel != "" %}
+      "telephone": {{ seo_tel | prepend: "+" | jsonify }},
+      {%- endif %}
+      {%- if s.yayasan and s.yayasan != "" %}
+      "parentOrganization": { "@type": "Organization", "name": {{ s.yayasan | jsonify }} },
+      {%- endif %}
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ s.sma.alamat | jsonify }},
+        "addressLocality": "Sengkang",
+        "addressRegion": "Sulawesi Selatan",
+        "addressCountry": "ID"
+      },
+      {%- assign seo_jenjang = "sma,smp" | split: "," %}
+      "department": [
+        {%- for j in seo_jenjang %}{%- assign sj = s[j] %}
+        {
+          "@type": {% if j == "sma" %}"HighSchool"{% else %}"MiddleSchool"{% endif %},
+          "name": {{ sj.nama | jsonify }},
+          {%- if sj.npsn and sj.npsn != "" %}
+          "identifier": { "@type": "PropertyValue", "propertyID": "NPSN", "value": {{ sj.npsn | jsonify }} },
+          {%- endif %}
+          "address": { "@type": "PostalAddress", "streetAddress": {{ sj.alamat | jsonify }}, "addressLocality": "Sengkang", "addressRegion": "Sulawesi Selatan", "addressCountry": "ID" }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "sameAs": [{% assign seo_n = 0 %}{% for x in s.sosmed %}{% if x[1] and x[1] != "" %}{% if seo_n > 0 %}, {% endif %}{{ x[1] | jsonify }}{% assign seo_n = seo_n | plus: 1 %}{% endif %}{% endfor %}]
+    }
+  ]
+}
+</script>
+{%- endif %}
+<meta name="theme-color" content="#076d45">
+<link rel="manifest" href="{{ '/manifest.webmanifest' | relative_url }}">
+<link rel="icon" href="{{ '/assets/favicon.png' | relative_url }}" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+{%- for g in page.gaya %}
+<link rel="stylesheet" href="{{ g | relative_url }}">
+{%- endfor %}
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- endif %}
+</head>
+<body>
+<div class="topbar"><div class="wadah">
+  <span class="tb-kontak"><a href="mailto:{{ s.email }}">✉️ {{ s.email }}</a>{% include kontak-wa.html gaya="topbar" %}</span>
+  <span class="tb-sosmed">{% include sosmed.html %}</span>
+</div></div>
+{%- include ppdb-tujuan.html %}
+<header class="kepala-situs"><div class="wadah nav">
+  {%- comment -%}Logo & nama di kiri atas: Panel Admin → Logo & Nama Sekolah (_data/identitas.json){%- endcomment -%}
+  {%- assign idt_nama = idt.nama | default: "Imam Syafi’i Sengkang" -%}
+  {%- if idt_banner != "" %}
+  <a href="{{ '/' | relative_url }}" class="logo logo-gambar"><img src="{{ idt_banner | relative_url }}" alt="{{ idt_nama | escape }}{% if idt.keterangan and idt.keterangan != "" %} · {{ idt.keterangan | escape }}{% endif %}"></a>
+  {%- else %}
+  <a href="{{ '/' | relative_url }}" class="logo"><img src="{{ idt_logo | relative_url }}" alt="Logo {{ s.nama_singkat | escape }}" width="64" height="64"><span><b>{{ idt_nama }}</b>{% if idt.keterangan != "" %}<small>{{ idt.keterangan | default: "SMP & SMA" }}</small>{% endif %}</span></a>
+  {%- endif %}
+  <div class="aksi-kepala">
+    <form action="{{ '/cari.html' | relative_url }}" class="cari-kepala" role="search"><input name="q" type="search" placeholder="Cari..." aria-label="Cari"><button aria-label="Cari">🔍</button></form>
+    <a href="{{ pt_daftar | escape }}" class="btn btn-emas btn-kecil">Daftar Sekarang</a>
+  </div>
+  <button class="burger" aria-label="Buka menu">☰</button>
+</div></header>
+<nav class="menu-bar" aria-label="Menu utama"><div class="wadah">
+  {% include menu.html %}
+  <a href="{{ '/cari.html' | relative_url }}" class="cari-hp">🔍 Cari</a>
+</div></nav>
+<main>
+{{ content }}
+</main>
+<footer><div class="wadah grid kaki">
+  <div><img src="{{ idt_logo | relative_url }}" alt="Logo {{ s.nama_singkat | default: 'Imam Syafi’i Sengkang' | escape }}" width="96" height="96" class="logo-kaki">
+    <p><b style="color:#fff">{{ s.nama_lengkap }}</b></p>
+    <p style="margin-top:6px"><i>"{{ s.slogan }}"</i></p>
+    <div class="sosmed" style="margin-top:14px">{% include sosmed.html %}</div></div>
+  <div><h4>Link Cepat</h4><ul>
+    <li><a href="{{ '/profil.html' | relative_url }}">Tentang Imam Syafi’i Sengkang</a></li><li><a href="{{ '/sekolah.html' | relative_url }}">Program Pendidikan</a></li><li><a href="{{ '/galeri.html' | relative_url }}">Kehidupan Asrama</a></li><li><a href="{{ '/berita.html' | relative_url }}">Berita & Prestasi</a></li><li><a href="{{ '/download.html' | relative_url }}">Download</a></li></ul></div>
+  <div><h4>Program & Jenjang</h4><ul>{% for p in site.data.program_pendidikan.daftar %}{% include program-url.html nama=p.nama %}<li><a href="{{ pu | relative_url }}">{{ p.nama }}{% if p.kampus != nil and p.kampus != "" %} ({{ p.kampus | remove: "Kampus " }}){% endif %}</a></li>{% endfor %}<li><a href="{{ '/sekolah.html#smp' | relative_url }}">SMP Islam Terpadu</a></li><li><a href="{{ '/sekolah.html#sma' | relative_url }}">SMA Islam Terpadu</a></li><li><a href="{{ '/ppdb.html' | relative_url }}">Penerimaan Peserta Didik Baru</a></li></ul></div>
+  <div><h4>Temukan Kami</h4><ul>{% assign ft_lok = 0 %}{% for p in site.data.program_pendidikan.daftar %}{% if p.alamat != nil and p.alamat != "" %}{% assign ft_lok = ft_lok | plus: 1 %}<li>📍 <b>{{ p.nama | remove: "Program " }}:</b> {{ p.alamat }}</li>{% endif %}{% endfor %}{% if ft_lok == 0 %}<li>📍 <b>SMA:</b> {{ s.sma.alamat }}</li><li>📍 <b>SMP:</b> {{ s.smp.alamat }}</li>{% endif %}{% include kontak-wa.html gaya="daftar" %}<li>✉️ <a href="mailto:{{ s.email }}">{{ s.email }}</a></li><li>🕐 {{ s.jam_kantor }}</li></ul></div>
+</div><div class="hak">© {{ site.time | date: "%Y" }} {{ s.nama_lengkap }}</div></footer>
+{% include kontak-wa.html gaya="mengambang" %}
+<div class="lightbox"><img alt=""></div>
+<script src="{{ '/assets/script.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+{%- for x in page.skrip %}
+<script src="{% if x contains '://' %}{{ x }}{% else %}{{ x | relative_url }}{% endif %}"></script>
+{%- endfor %}
+</body>
+</html>

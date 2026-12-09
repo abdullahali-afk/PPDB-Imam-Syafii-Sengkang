@@ -1,0 +1,94 @@
+{
+  "hero": [
+    {
+      "sub": "Penerimaan Peserta Didik Baru jenjang SMP dan SMA. Daftar online, pantau seleksi, dan lihat pengumuman dari dashboard.",
+      "foto": "",
+      "link": "/ppdb.html",
+      "judul": "Selamat Datang di SMP-SMA Imam Syafi'i Sengkang",
+      "tombol": "DAFTAR SEKARANG",
+      "judul_arab": "أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكُمْ"
+    }
+  ],
+  "mitra": [],
+  "alasan": {
+    "foto": "",
+    "daftar": [
+      {
+        "isi": "Pembinaan bacaan dan hafalan Al-Qur'an yang terjadwal.",
+        "judul": "Fokus Al-Qur'an"
+      },
+      {
+        "isi": "Adab islami dibiasakan setiap hari bersama para ustadz.",
+        "judul": "Pembinaan Karakter"
+      },
+      {
+        "isi": "Kurikulum nasional tetap utuh sehingga lulusan siap ke jenjang berikutnya.",
+        "judul": "Kurikulum Lengkap"
+      }
+    ]
+  },
+  "alumni": {
+    "link": "/testimoni.html",
+    "teks": "[Ubah di Panel Admin → Beranda]",
+    "judul": "Kontribusi dan Kiprah Alumni"
+  },
+  "tautan": [
+    {
+      "isi": "",
+      "ikon": "",
+      "link": "/profil.html",
+      "judul": "Tentang Imam Syafi'i"
+    },
+    {
+      "isi": "",
+      "ikon": "",
+      "link": "/ppdb.html",
+      "judul": "Info PPDB"
+    },
+    {
+      "isi": "",
+      "ikon": "",
+      "link": "/pendaftaran/",
+      "judul": "Daftar Online"
+    },
+    {
+      "isi": "",
+      "ikon": "",
+      "link": "/kontak.html",
+      "judul": "Kontak Panitia"
+    }
+  ],
+  "capaian": {
+    "teks": "SMP-SMA Imam Syafi'i Sengkang terus berkembang dalam membina generasi Qur'ani di Sengkang.",
+    "judul": "Capaian Kami"
+  },
+  "layanan": [
+    {
+      "link": "/kontak.html",
+      "nama": "Layanan Akademik"
+    },
+    {
+      "link": "/kontak.html",
+      "nama": "Layanan Asrama"
+    },
+    {
+      "link": "/kontak.html",
+      "nama": "Administrasi / Tata Usaha"
+    },
+    {
+      "link": "/layanan.html#rekening",
+      "nama": "Keuangan & Rekening"
+    },
+    {
+      "link": "/kontak.html",
+      "nama": "Media dan Humas"
+    }
+  ],
+  "foto_visi": "",
+  "call_center": [
+    {
+      "nomor": "[nomor WA panitia]",
+      "bagian": "Panitia PPDB Imam Syafi'i Sengkang"
+    }
+  ]
+}

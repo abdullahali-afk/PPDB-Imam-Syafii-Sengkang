@@ -1,0 +1,36 @@
+---
+layout: default
+title: Halaman Tidak Ditemukan
+permalink: /404.html
+---
+{% include hero.html judul="Halaman Tidak Ditemukan" sub="Maaf, halaman yang Anda cari tidak ada." %}
+<section style="text-align:center"><div class="wadah">
+  <div id="saran-404" hidden style="text-align:left;max-width:640px;margin:0 auto 24px"><h3 style="color:var(--hijau-tua);margin-bottom:10px">Mungkin yang Anda cari:</h3><div id="saran-404-isi"></div></div>
+  <a href="{{ '/' | relative_url }}" class="btn btn-hijau">Kembali ke Beranda</a>
+</div></section>
+<script>
+/* Link lama yang terpotong (mis. dibagikan lewat WhatsApp sebelum 4 Des 2026) diarahkan ke berita/artikel yang dimaksud */
+(function(){
+  var p; try { p = decodeURIComponent(location.pathname); } catch (e) { p = location.pathname; }
+  var m = p.match(/\/(artikel\/[^\/\s]+\.html|berita\/\d{4}\/\d{2}\/[^\/\s]+\.html)/);
+  if (m && '/' + m[1] !== p) { location.replace('{{ site.baseurl }}/' + m[1]); return; }
+  var kata = p.split('/').filter(Boolean).pop() || '';
+  kata = kata.replace(/\.html?$/i, '').replace(/[-_+]+/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (kata.length < 3) return;
+  fetch('{{ "/search.json" | relative_url }}').then(function (r) { return r.json(); }).then(function (d) {
+    var tulisan = d.filter(function (x) { return x.jenis === 'Artikel' || x.jenis === 'Berita'; });
+    var awal = tulisan.filter(function (x) { return x.judul.toLowerCase().indexOf(kata) === 0; });
+    if (awal.length === 1) { location.replace(awal[0].url); return; } // link terpotong dari judul: langsung ke tulisannya
+    var hasil = (awal.length ? awal : tulisan.filter(function (x) { return x.judul.toLowerCase().indexOf(kata) > -1; })).slice(0, 8);
+    if (!hasil.length) return;
+    var isi = document.getElementById('saran-404-isi');
+    hasil.forEach(function (x) {
+      var a = document.createElement('a'); a.className = 'mini'; a.href = x.url;
+      var s = document.createElement('span'), b = document.createElement('b'), k = document.createElement('small');
+      b.textContent = x.judul; k.textContent = x.jenis + (x.tanggal ? ' · ' + x.tanggal : '');
+      s.append(b, k); a.append(s); isi.append(a);
+    });
+    document.getElementById('saran-404').hidden = false;
+  }).catch(function () {});
+})();
+</script>

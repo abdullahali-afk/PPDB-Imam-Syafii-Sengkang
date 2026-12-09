@@ -1,0 +1,4 @@
+{%- assign b = include.b -%}
+<article class="berita"><a href="{{ b.url | relative_url }}" class="gambar">{% if b.gambar and b.gambar != "" %}<img src="{{ b.gambar | relative_url }}" alt="{{ b.title | strip_html | escape }}" loading="lazy">{% else %}{% case b.kategori %}{% when "Prestasi" %}🏆{% when "Akademik" %}📚{% when "PPDB" %}📝{% when "Pengumuman" %}📢{% else %}{% if b.collection == "artikel" %}✍️{% else %}🕌{% endif %}{% endcase %}{% endif %}</a>
+<div class="isi"><span class="tgl">📅 {% include tanggal.html d=b.date %} · {{ b.kategori }}{% if b.penulis and b.penulis != "" %}<span class="penulis"> · ✍️ {{ b.penulis }}</span>{% endif %}</span><h3><a href="{{ b.url | relative_url }}">{{ b.title }}</a></h3><p>{{ b.ringkasan | default: b.excerpt | strip_html | truncatewords: 26, " […]" }}</p>
+<a href="{{ b.url | relative_url }}" class="lanjut">Baca Selengkapnya ›</a></div></article>

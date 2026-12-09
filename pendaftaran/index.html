@@ -1,0 +1,29 @@
+---
+layout: default
+title: PPDB Online
+description: Pendaftaran online calon santri SMP-SMA Imam Syafi’i Sengkang. Buat akun, unggah bukti pembayaran, isi biodata dan wawancara, lalu pantau hasil seleksi.
+permalink: /pendaftaran/
+gaya: [/assets/ppdb-online.css?v=3]
+skrip:
+  - https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js
+  - /admin/ppdb-formulir.js?v=4
+  - /assets/ppdb-online.js?v=5
+---
+{%- assign d = site.data.ppdb -%}
+{% capture judulpo %}PPDB Online {{ d.tahun_ajaran }}{% endcapture %}
+{% include hero.html judul=judulpo sub="Pendaftaran calon santri SMP-SMA Imam Syafi’i Sengkang" induk="PPDB" %}
+{%- include ppdb-tujuan.html -%}
+<section class="bg-putih"><div class="wadah po-wadah">
+  {%- if pt_luar %}
+  <div class="po-luar">
+    <h3>🌐 Pendaftaran {{ d.tahun_ajaran }} dilakukan di web PPDB sekolah</h3>
+    <p>Pendaftaran santri baru tahun ini dilakukan di <b>{{ pt_host }}</b>. Silakan daftar dan login di sana.</p>
+    <p><a class="btn btn-emas" href="{{ pt_daftar | escape }}">📝 Buka Web PPDB</a></p>
+    <small>Sudah terlanjur membuat akun di halaman ini? Anda tetap bisa masuk di bawah.</small>
+  </div>
+  {%- endif %}
+  <div id="portal" class="po-memuat" aria-live="polite">Memuat sistem PPDB…</div>
+  <noscript><p class="catatan">Halaman ini membutuhkan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+</div></section>
+{%- assign wa_list = site.data.sekolah.kontak_wa -%}
+<script id="data-ppdb" type="application/json">{"ppdb": {{ d | jsonify | replace: "</", "<\/" }}, "program": {{ site.data.program_pendidikan.daftar | jsonify | replace: "</", "<\/" }}, "wa": {{ wa_list | jsonify | replace: "</", "<\/" }}, "wa_cadangan": {{ site.data.sekolah.whatsapp | jsonify }}, "profil_url": {{ '/profil.html' | relative_url | jsonify }}, "halaman_program": {"tahfizh": {{ '/program-tahfizh.html' | relative_url | jsonify }}, "takhassus": {{ '/program-takhassus.html' | relative_url | jsonify }}}, "ppdb_url": {{ '/ppdb.html' | relative_url | jsonify }}, "konfigurasi": {{ '/admin/konfigurasi.json' | relative_url | jsonify }}}</script>

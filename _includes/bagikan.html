@@ -1,0 +1,18 @@
+{%- comment -%}Bagian bawah berita/artikel: jumlah dibaca & dibagikan (angka langsung dari database, lihat supabase/statistik.sql),
+lalu tombol bagikan. Teks WhatsApp = judul, baris baru, lalu alamat lengkap (dikodekan utuh agar link tidak terpotong).{%- endcomment -%}
+{%- assign bg_url = page.url | absolute_url -%}
+{%- if page.id_artikel -%}{%- assign bg_jenis = "artikel" -%}{%- assign bg_id = page.id_artikel -%}
+{%- elsif page.id_berita -%}{%- assign bg_jenis = "berita" -%}{%- assign bg_id = page.id_berita -%}
+{%- else -%}{%- assign bg_jenis = "" -%}{%- assign bg_id = "" -%}{%- endif -%}
+{%- if bg_id != "" -%}
+<div class="statistik-tulisan" data-jenis="{{ bg_jenis }}" data-id="{{ bg_id | escape }}" data-konfig="{{ '/admin/konfigurasi.json' | relative_url }}" hidden>
+  <span class="stat-baca" title="Jumlah dibaca"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg><b>0</b> kali dibaca</span>
+  <span class="stat-bagi" title="Jumlah dibagikan"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7L16 7.2c.5.5 1.2.8 2 .8a3 3 0 1 0-3-3c0 .2 0 .5.1.7L8 9.8C7.5 9.3 6.8 9 6 9a3 3 0 1 0 0 6c.8 0 1.5-.3 2-.8l7.1 4.2-.1.6a2.9 2.9 0 1 0 2.9-2.9z"/></svg><b>0</b> kali dibagikan</span>
+</div>
+{%- endif %}
+<div class="bagikan">Bagikan:
+  <a href="https://wa.me/?text={{ page.title | url_encode | replace: '+', '%20' }}%0A%0A{{ bg_url | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ bg_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+  <button type="button" class="salin-link" data-url="{{ bg_url }}">🔗 Salin link</button>
+  <button type="button" class="bagikan-lain" data-url="{{ bg_url }}" data-judul="{{ page.title | escape }}" hidden>Lainnya…</button>
+</div>

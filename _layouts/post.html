@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="page-hero pola"><div class="wadah">
+  <span class="label">{{ page.kategori }}</span>
+  <h1>{{ page.title }}</h1>
+  <p>📅 {% include tanggal.html d=page.date %}</p>
+  <nav class="remah"><a href="{{ '/' | relative_url }}">Beranda</a> <span>›</span> <a href="{{ '/berita.html' | relative_url }}">Berita</a></nav>
+</div></section>
+<section class="bg-putih"><div class="wadah dengan-sisi">
+  <article class="artikel">
+    {% if page.gambar and page.gambar != "" %}<img src="{{ page.gambar | relative_url }}" alt="{{ page.title | escape }}" class="sampul">{% endif %}
+    {%- assign perbaiki = 'src="' | append: site.baseurl | append: '/assets/' -%}
+    {{ content | replace: 'src="/assets/', perbaiki }}
+    {% include bagikan.html %}
+  </article>
+  <aside class="sisi">
+    <div class="widget"><h3>Cari</h3><form action="{{ '/cari.html' | relative_url }}" class="kotak-cari kecil"><input name="q" type="search" placeholder="Kata kunci..."><button class="btn btn-hijau">Cari</button></form></div>
+    <div class="widget"><h3>Berita Terbaru</h3>
+      {% for p in site.posts limit:5 %}{% if p.url != page.url %}<a class="mini" href="{{ p.url | relative_url }}"><span class="mini-gbr">{% if p.gambar and p.gambar != "" %}<img src="{{ p.gambar | relative_url }}" alt="">{% else %}📰{% endif %}</span><span><b>{{ p.title }}</b><small>{% include tanggal.html d=p.date %}</small></span></a>{% endif %}{% endfor %}</div>
+    {%- include ppdb-tujuan.html l="/ppdb.html#daftar" %}
+    <div class="widget widget-ppdb pola"><h3>PPDB {{ site.data.ppdb.tahun_ajaran }}</h3><p>{{ site.data.ppdb.status }}</p><a href="{{ pt_l | escape }}" class="btn btn-emas">Daftar Sekarang</a></div>
+  </aside>
+</div></section>

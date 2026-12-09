@@ -1,0 +1,17 @@
+{
+  "name": "Portal Guru Imam Syafi’i Sengkang",
+  "short_name": "Portal Guru",
+  "description": "Portal guru SMP-SMA Imam Syafi’i Sengkang: jadwal mengajar, daftar hadir, input nilai, rencana pembelajaran, tugas & ujian, bank soal, dokumen.",
+  "lang": "id",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#076d45",
+  "theme_color": "#076d45",
+  "icons": [
+    { "src": "../assets/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../assets/ikon-aplikasi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

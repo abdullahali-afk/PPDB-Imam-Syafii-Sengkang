@@ -1,0 +1,9 @@
+---
+layout: default
+title: Arsip Berita
+description: Berita, kegiatan, dan prestasi terbaru SMP-SMA Imam Syafi’i Sengkang.
+---
+{% include hero.html judul="Berita" sub="Kabar kegiatan dan prestasi sekolah" %}
+<section><div class="wadah">
+  <div class="grid g3">{% for b in site.posts %}{% include kartu-berita.html b=b %}{% endfor %}</div>
+</div></section>

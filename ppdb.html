@@ -1,0 +1,77 @@
+---
+layout: default
+title: Info PPDB
+description: Informasi Penerimaan Peserta Didik Baru SMP dan SMA Imam Syafi’i Sengkang, Sengkang.
+---
+{%- assign s = site.data.sekolah -%}{%- assign d = site.data.ppdb -%}{%- include ppdb-tujuan.html -%}
+{% capture judulppdb %}Penerimaan Peserta Didik Baru {{ d.tahun_ajaran }}{% endcapture %}
+{% include hero.html judul=judulppdb sub="SMP-SMA Imam Syafi’i Sengkang" induk="PPDB" %}
+<section class="bg-putih" id="panduan"><div class="wadah">
+  <p style="text-align:center;margin-bottom:14px"><span class="label" style="font-size:.9rem;padding:6px 16px">{{ d.status }}</span></p>
+  <p class="ppdb-cta-atas"><a class="btn btn-emas" href="{{ pt_daftar | escape }}">📝 Daftar Online</a> <a class="btn btn-hijau" href="{{ pt_masuk | escape }}">🔐 Login Dashboard PPDB</a></p>
+  {%- if pt_luar %}<p class="ppdb-luar-ket">Pendaftaran tahun ajaran {{ d.tahun_ajaran }} dilakukan melalui web PPDB sekolah: <a href="{{ pt_daftar | escape }}"><b>{{ pt_host }}</b></a></p>{% endif %}
+  {% include judul.html k="Panduan" t="Alur Pendaftaran" %}
+  {%- assign langkah = d.langkah | default: d.alur -%}
+  <ol class="langkah-ppdb">
+  {%- for a in langkah %}
+    <li class="lp" id="langkah-{{ forloop.index }}">
+      <span class="lp-no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+      <div class="lp-isi">
+        <h3>{{ a.judul }}</h3>
+        <p>{{ a.isi | newline_to_br }}</p>
+        {%- if a.catatan and a.catatan != "" %}<p class="lp-catatan"><b>Catatan:</b> {{ a.catatan }}</p>{% endif -%}
+        {%- if a.tombol and a.tombol != "" and a.tautan and a.tautan != "" -%}
+          {%- include ppdb-tujuan.html l=a.tautan -%}{%- assign lp_t = pt_l -%}
+          <a class="lp-tombol" href="{{ lp_t | escape }}"{% if lp_t contains "://" %} target="_blank" rel="noopener"{% endif %}>{{ a.tombol }} →</a>
+        {%- endif %}
+      </div>
+    </li>
+  {%- endfor %}
+  </ol>
+</div></section>
+
+<section><div class="wadah grid g2">
+  <div class="kartu"><h3>📅 Jadwal</h3><div class="tabel-wrap"><table class="tabel">
+    <tr><th>Gelombang</th><th>Waktu</th></tr>
+    {% for g in d.gelombang %}<tr><td>{{ g.nama }}</td><td>{{ g.waktu }}</td></tr>{% endfor %}
+  </table></div></div>
+  <div class="kartu"><h3>📋 Persyaratan</h3><ul class="daftar">{% for x in d.syarat %}<li>{{ x }}</li>{% endfor %}</ul></div>
+</div></section>
+
+<section class="bg-hijau-muda" id="kenapa"><div class="wadah">
+  {% include judul.html k="Kenapa Imam Syafi’i Sengkang" t="Alasan Memilih Kami" %}
+  <div class="grid g3">{% for a in site.data.beranda.alasan.daftar %}<div class="kartu"><span class="no-bulat">{{ forloop.index }}</span><h3>{{ a.judul }}</h3><p>{{ a.isi }}</p></div>{% endfor %}</div>
+</div></section>
+
+<section class="bg-putih" id="biaya"><div class="wadah">
+  {% include judul.html k="Biaya" t="Rincian Biaya" %}
+  <div class="tabel-wrap"><table class="tabel">
+    <tr><th>Komponen</th><th>SMP</th><th>SMA</th></tr>
+    {% for b in d.biaya %}<tr><td>{{ b.komponen }}</td><td>{{ b.smp }}</td><td>{{ b.sma }}</td></tr>{% endfor %}
+  </table></div>
+  <p style="margin-top:10px;color:var(--abu);font-size:.9rem">{{ d.catatan_biaya }}</p>
+  <p class="catatan" style="margin-top:16px">🏦 Rekening pembayaran: <b>{{ d.rekening }}</b></p>
+  {% if d.brosur != "" %}<p id="brosur" style="text-align:center;margin-top:24px"><a href="{{ d.brosur | relative_url }}" class="btn btn-hijau" target="_blank">📄 Unduh Brosur PPDB</a></p>{% endif %}
+</div></section>
+
+<section id="daftar"><div class="wadah" style="max-width:760px">
+  {% include judul.html k="PPDB Online" t="Daftar Sekarang" %}
+  <div class="kartu ppdb-online-cta">
+    {%- if pt_luar %}
+    <div class="poc-ikon" aria-hidden="true">🌐</div>
+    <h3>Pendaftaran melalui Web PPDB Sekolah</h3>
+    <p>Pendaftaran santri baru tahun ajaran {{ d.tahun_ajaran }} dilakukan di <b>{{ pt_host }}</b>. Buat akun dan ikuti langkah pendaftaran di sana.</p>
+    <p class="poc-tombol"><a class="btn btn-emas" href="{{ pt_daftar | escape }}">📝 Daftar di Web PPDB</a></p>
+    {%- else %}
+      <div class="poc-ikon" aria-hidden="true">🧑‍🎓</div>
+      <h3>Pendaftaran melalui Dashboard PPDB Online</h3>
+      {%- if d.online.dibuka == false %}
+      <p>Pembuatan akun calon santri sedang <b>ditutup</b>. Calon santri yang sudah terdaftar tetap dapat login untuk melihat perkembangan dan pengumuman kelulusan.</p>
+      {%- else %}
+      <p>Buat akun dengan email aktif, lalu ikuti 10 langkah pendaftaran langsung dari dashboard: unggah bukti pembayaran, pilih sekolah, isi biodata dan wawancara, hingga melihat pengumuman kelulusan.</p>
+      {%- endif %}
+      <p class="poc-tombol">{% unless d.online.dibuka == false %}<a class="btn btn-emas" href="{{ '/pendaftaran/#daftar' | relative_url }}">📝 Buat Akun Calon Santri</a> {% endunless %}<a class="btn btn-hijau" href="{{ '/pendaftaran/' | relative_url }}">🔐 Login ke Dashboard</a></p>
+    {%- endif %}
+    <small>Butuh bantuan? Hubungi panitia: {% include kontak-wa.html gaya="teks" %}</small>
+  </div>
+</div></section>
