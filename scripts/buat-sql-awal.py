@@ -32,5 +32,6 @@ out.append("\n" + open(os.path.join(ROOT,"supabase/artikel.sql")).read())
 out.append("\n" + open(os.path.join(ROOT,"supabase/statistik.sql")).read())
 for f in ["aplikasi-guru.sql","kurikulum.sql","kurikulum-akun.sql"]:
     out.append("\n-- =====================================================================\n--  (Gabungan dari " + f + ")\n-- =====================================================================\n" + open(os.path.join(ROOT,"supabase",f)).read())
+out.append("\n" + open(os.path.join(ROOT,"supabase/izin-akses.sql")).read())
 open(os.path.join(ROOT,"supabase/setup.sql"),"w").write("\n".join(out)+"\n")
 print("ok", len(out))

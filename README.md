@@ -13,7 +13,7 @@ Gratis: tampilan di GitHub Pages, database & login di Supabase (paket gratis).
 
 ### 1. Database Supabase
 1. Buka https://supabase.com → **New project** (nama bebas, mis. `ppdb-imam-syafii`; region **Southeast Asia (Singapore)**). Simpan password database-nya.
-2. **SQL Editor → New query** → tempel seluruh isi `supabase/setup.sql` → **Run**.
+2. **SQL Editor → New query** → tempel seluruh isi `supabase/setup.sql` → **Run** (sudah termasuk `izin-akses.sql`, wajib untuk project Supabase baru).
 3. **New query** lagi → tempel isi `supabase/akun-awal.sql`, **ganti** setiap `GANTI-PASSWORD-...` dengan password pilihan Anda → **Run**. Hasilnya tabel 5 akun (Admin, Ketua Panitia, Tim Penilai 1–3).
 4. **Authentication → Sign In / Providers → Email**: pastikan **Allow new users to sign up** aktif, dan matikan **Confirm email** (email bawaan Supabase hanya terkirim ke anggota tim Supabase), lalu Save.
 5. **Authentication → URL Configuration**: **Site URL** `https://abdullahali-afk.github.io/PPDB-Imam-Syafii-Sengkang/`, **Redirect URLs** tambahkan `https://abdullahali-afk.github.io/PPDB-Imam-Syafii-Sengkang/**`.
