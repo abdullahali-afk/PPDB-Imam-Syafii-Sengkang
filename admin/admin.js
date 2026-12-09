@@ -1317,10 +1317,10 @@ function catatanPengaturanBersama(apa) {
 function bacaIngat(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function tulisIngat(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* abaikan */ } }
 // Data pendaftar dipisah per program; SMP & SMA dalam satu program digabung (jenjang tetap bisa disaring).
-// Sekolah ini hanya punya satu program (pesantren umum): saklar per program disembunyikan.
+// Sekolah ini tidak memakai program Tahfizh/Takhassus, hanya jenjang SMP & SMA: saklar per program disembunyikan.
 // Kode internal 'tahfizh' dipakai sebagai satu-satunya program Bidang Kurikulum (tabel ag_* menyimpan kode ini).
 const SATU_PROGRAM = true;
-const PROGRAM_PPDB = SATU_PROGRAM ? [['tahfizh', 'Pesantren Umum']] : [['takhassus', 'Program Takhassus'], ['tahfizh', 'Program Tahfizh']];
+const PROGRAM_PPDB = SATU_PROGRAM ? [['tahfizh', 'SMP & SMA']] : [['takhassus', 'Program Takhassus'], ['tahfizh', 'Program Tahfizh']];
 const kodeProgram = (nama) => { const t = String(nama || '').toLowerCase(); return /takh/.test(t) ? 'takhassus' : /tahf/.test(t) ? 'tahfizh' : t ? 'lain' : 'belum'; };
 // semua: baris pendaftar (berisi .program); ubah(): dipanggil saat program diganti; perluCek(x): penanda pekerjaan yang menunggu (opsional)
 function saklarProgram(semua, ubah, perluCek) {

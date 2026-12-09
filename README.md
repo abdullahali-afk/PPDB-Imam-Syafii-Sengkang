@@ -32,8 +32,8 @@ Gratis: tampilan di GitHub Pages, database & login di Supabase (paket gratis).
 - Buka `/admin/` → masuk dengan akun Admin → ganti isi **Data Sekolah & Kontak**, **Info PPDB** (biaya, rekening, gelombang, pertanyaan wawancara), **Logo & Nama Sekolah**, dan **Program & Kampus**. Isian bertanda `[...]` adalah contoh yang perlu diganti.
 - Buka `/pendaftaran/` → buat akun calon santri percobaan → ikuti langkahnya.
 
-## Satu program (pesantren umum)
-Sekolah ini hanya punya satu program, **Pesantren Umum** (jenjang SMP & SMA). Saklar per program (Tahfizh/Takhassus) dari aplikasi asal disembunyikan lewat `SATU_PROGRAM = true` di `admin/admin.js`; calon santri cukup memilih jenjang. Untuk kembali ke dua program, ubah menjadi `false` dan isi dua program di Panel Admin → Program & Kampus.
+## Program: SMP dan SMA
+Sekolah ini tidak memakai program Tahfizh/Takhassus; programnya hanya **SMP** dan **SMA** (Panel Admin → Program & Kampus). Saklar per program (Tahfizh/Takhassus) dari aplikasi asal disembunyikan lewat `SATU_PROGRAM = true` di `admin/admin.js`; calon santri cukup memilih jenjang. Untuk kembali ke dua program, ubah menjadi `false` dan isi dua program di Panel Admin → Program & Kampus.
 
 ## Akun & peran
 | Peran | Bisa apa |

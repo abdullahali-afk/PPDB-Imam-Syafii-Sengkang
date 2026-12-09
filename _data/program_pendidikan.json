@@ -1,24 +1,40 @@
 {
   "judul": "Program Pendidikan",
+  "pengantar": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang menyelenggarakan pendidikan jenjang SMP dan SMA.",
   "daftar": [
     {
       "foto": "",
-      "ikon": "📚",
+      "ikon": "📗",
       "misi": [],
-      "nama": "Pesantren Umum",
+      "nama": "SMP",
       "peta": "",
       "visi": "",
       "alamat": "[Alamat pesantren], Sengkang, Kab. Wajo",
       "kampus": "Sengkang",
       "jenjang": [
-        "SMP",
+        "SMP"
+      ],
+      "ringkasan": "Untuk lulusan SD/MI sederajat. Masa belajar 3 tahun (kelas VII–IX) dengan pembinaan Al-Qur'an, bahasa Arab, dan akhlak.",
+      "nama_lengkap": "SMP Imam As-Syafi'i Sengkang",
+      "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
+      "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
+    },
+    {
+      "foto": "",
+      "ikon": "📘",
+      "misi": [],
+      "nama": "SMA",
+      "peta": "",
+      "visi": "",
+      "alamat": "[Alamat pesantren], Sengkang, Kab. Wajo",
+      "kampus": "Sengkang",
+      "jenjang": [
         "SMA"
       ],
-      "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20pesantren%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "ringkasan": "Pendidikan pesantren jenjang SMP dan SMA dengan pembinaan Al-Qur'an, bahasa Arab, dan akhlak.",
-      "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20pesantren%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "nama_lengkap": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang"
+      "ringkasan": "Untuk lulusan SMP/MTs sederajat. Masa belajar 3 tahun (kelas X–XII) dengan pembinaan Al-Qur'an, bahasa Arab, dan akhlak.",
+      "nama_lengkap": "SMA Imam As-Syafi'i Sengkang",
+      "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
+      "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
     }
-  ],
-  "pengantar": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang menyelenggarakan pendidikan pesantren umum jenjang SMP dan SMA."
+  ]
 }

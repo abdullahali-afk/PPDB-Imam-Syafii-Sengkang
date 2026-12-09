@@ -406,21 +406,23 @@
     const s = saya, kunci = s.kelulusan !== 'belum';
     let jenjang = s.jenjang || '', program = s.program || '';
     const daftarProgram = (D.program || []).filter(p => p && p.nama);
-    const pilihan = daftarProgram.length ? daftarProgram : [{ nama: 'Pesantren Umum' }];
-    // Hanya satu program: program terisi otomatis, calon santri cukup memilih jenjang
-    const satu = pilihan.length === 1;
-    if (satu) program = pilihan[0].nama;
+    const pilihan = daftarProgram.length ? daftarProgram : [{ nama: 'SMP', jenjang: ['SMP'] }, { nama: 'SMA', jenjang: ['SMA'] }];
+    // Satu program, atau program = jenjang (SMP / SMA): calon santri cukup memilih jenjang, program terisi otomatis
+    const perJenjang = pilihan.every(p => Array.isArray(p.jenjang) && p.jenjang.length === 1);
+    const satu = pilihan.length === 1 || perJenjang;
+    const programUntuk = (j) => { const p = pilihan.find(x => Array.isArray(x.jenjang) && x.jenjang.includes(j)); return p ? p.nama : pilihan[0].nama; };
+    if (satu) program = jenjang ? programUntuk(jenjang) : pilihan[0].nama;
     const progBox = h('div', { class: 'po-pilihan' + (pilihan.length === 2 ? ' dua' : '') });
     const jBox = h('div', { class: 'po-pilihan dua' });
     // 1. Program (Takhassus / Tahfizh), 2. Jenjang yang tersedia di program itu (SMP / SMA)
-    const jenjangProgram = () => { const p = pilihan.find(x => x.nama === program); return p && Array.isArray(p.jenjang) && p.jenjang.length ? p.jenjang : ['SMP', 'SMA']; };
+    const jenjangProgram = () => { if (perJenjang) return pilihan.map(x => x.jenjang[0]); const p = pilihan.find(x => x.nama === program); return p && Array.isArray(p.jenjang) && p.jenjang.length ? p.jenjang : ['SMP', 'SMA']; };
     const gambarJenjang = () => {
       const ada = jenjangProgram();
       if (jenjang && !ada.includes(jenjang)) jenjang = '';
       jBox.replaceChildren(...[['SMP', 'SMP', 'Untuk lulusan SD/MI sederajat'], ['SMA', 'SMA', 'Untuk lulusan SMP/MTs sederajat']].filter(([k]) => ada.includes(k)).map(([k, n, ket]) =>
         h('label', { class: 'po-opsi' + (jenjang === k ? ' dipilih' : '') },
           h('input', { type: 'radio', name: 'jenjang', value: k, checked: jenjang === k, disabled: kunci || !program,
-            onchange: () => { jenjang = k; gambarJenjang(); } }),
+            onchange: () => { jenjang = k; if (satu) program = programUntuk(k); gambarJenjang(); } }),
           h('span', null, h('b', null, n), h('small', null, program ? ket : 'Pilih program terlebih dahulu')))));
     };
     const gambarProgram = () => {

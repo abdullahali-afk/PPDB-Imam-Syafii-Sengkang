@@ -29,14 +29,13 @@ description: "Pesantren Al-Qur’an dan Bahasa Arab Imam As-Syafi’i Sengkang: 
     <blockquote class="visi">{{ s.visi | remove: '"' }}</blockquote>
     <ol class="misi-nomor">{% for m in s.misi %}<li>{{ m }}</li>{% endfor %}</ol>
     {%- assign pp = site.data.program_pendidikan -%}
-    {% if pp.daftar.size > 0 %}<div class="vm-program"><span>Visi & misi program:</span>{% for p in pp.daftar %}{% include program-url.html nama=p.nama %}<a href="{{ pu | relative_url }}#visi-misi">{{ p.ikon }} {{ p.nama }}</a>{% endfor %}</div>{% endif %}
   </div>
 </div></section>
 
 {%- assign pp = site.data.program_pendidikan -%}
 {%- if pp.daftar.size > 0 %}
 <section class="bg-hijau-muda" id="program"><div class="wadah">
-  {% include judul.html k="Program Pendidikan" t="Dua Program untuk SMP dan SMA" %}
+  {% include judul.html k="Program Pendidikan" t="Program SMP dan SMA" %}
   <div class="grid g2">{% for p in pp.daftar %}{% include kartu-program.html p=p %}{% endfor %}</div>
 </div></section>
 {%- endif %}
