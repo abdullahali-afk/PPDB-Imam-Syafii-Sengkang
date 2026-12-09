@@ -406,7 +406,10 @@
     const s = saya, kunci = s.kelulusan !== 'belum';
     let jenjang = s.jenjang || '', program = s.program || '';
     const daftarProgram = (D.program || []).filter(p => p && p.nama);
-    const pilihan = daftarProgram.length ? daftarProgram : [{ nama: 'Reguler' }];
+    const pilihan = daftarProgram.length ? daftarProgram : [{ nama: 'Pesantren Umum' }];
+    // Hanya satu program: program terisi otomatis, calon santri cukup memilih jenjang
+    const satu = pilihan.length === 1;
+    if (satu) program = pilihan[0].nama;
     const progBox = h('div', { class: 'po-pilihan' + (pilihan.length === 2 ? ' dua' : '') });
     const jBox = h('div', { class: 'po-pilihan dua' });
     // 1. Program (Takhassus / Tahfizh), 2. Jenjang yang tersedia di program itu (SMP / SMA)
@@ -414,7 +417,7 @@
     const gambarJenjang = () => {
       const ada = jenjangProgram();
       if (jenjang && !ada.includes(jenjang)) jenjang = '';
-      jBox.replaceChildren(...[['SMP', 'SMP Islam Terpadu', 'Untuk lulusan SD/MI sederajat'], ['SMA', 'SMA Islam Terpadu', 'Untuk lulusan SMP/MTs sederajat']].filter(([k]) => ada.includes(k)).map(([k, n, ket]) =>
+      jBox.replaceChildren(...[['SMP', 'SMP', 'Untuk lulusan SD/MI sederajat'], ['SMA', 'SMA', 'Untuk lulusan SMP/MTs sederajat']].filter(([k]) => ada.includes(k)).map(([k, n, ket]) =>
         h('label', { class: 'po-opsi' + (jenjang === k ? ' dipilih' : '') },
           h('input', { type: 'radio', name: 'jenjang', value: k, checked: jenjang === k, disabled: kunci || !program,
             onchange: () => { jenjang = k; gambarJenjang(); } }),
@@ -437,10 +440,11 @@
     };
     gambarProgram(); gambarJenjang();
     const btn = h('button', { type: 'button', class: 'btn btn-hijau', disabled: kunci, onclick: async () => {
-      if (!program || !jenjang) return toast('Pilih program dan jenjang terlebih dahulu.', true);
+      if (!program || !jenjang) return toast(satu ? 'Pilih jenjang terlebih dahulu.' : 'Pilih program dan jenjang terlebih dahulu.', true);
       sibuk(btn, true, 'Menyimpan…');
       if (!(await simpan({ jenjang, program }, 'Pilihan sekolah disimpan.'))) sibuk(btn, false, 'Simpan pilihan');
     } }, 'Simpan pilihan');
+    if (satu) return [h('p', null, 'Pilih jenjang sekolah yang ingin didaftar.'), h('h4', null, 'Jenjang'), jBox, kunci ? null : btn];
     return [h('p', null, 'Sebelum memilih, mohon baca informasi setiap program terlebih dahulu.'),
       h('h4', null, '1. Program'), progBox, h('h4', null, '2. Jenjang'), jBox, kunci ? null : btn];
   }

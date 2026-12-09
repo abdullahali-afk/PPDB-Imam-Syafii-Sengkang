@@ -44,14 +44,6 @@
     {
       "sub": [
         {
-          "link": "/program-tahfizh.html",
-          "judul": "Program Tahfizh"
-        },
-        {
-          "link": "/program-takhassus.html",
-          "judul": "Program Takhassus"
-        },
-        {
           "link": "/sekolah.html#ekskul",
           "judul": "Ekstrakurikuler"
         }

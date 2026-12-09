@@ -219,6 +219,7 @@ async function halaman(tab) {
   ST.tab = tab || ST.tab || 'pembagian';
   const kunci = d.programSaya();
   ST.program = kunci || ST.program || baca('kur-program') || 'tahfizh';
+  if (!d.PROGRAM_PPDB.some(([k]) => k === ST.program)) ST.program = d.PROGRAM_PPDB[0][0];
   d.kerangka(J, 'Memuat…');
   const awal = location.hash;
   try { ST.data = await muat(); } catch (e) {
@@ -241,7 +242,7 @@ function gambar() {
   const d = D(), c = ctx(), y = window.scrollY;
   const kunci = d.programSaya();
   const saklar = h('div', { class: 'saklar-program', role: 'group', 'aria-label': 'Program' },
-    d.PROGRAM_PPDB.filter(([k]) => !kunci || k === kunci).map(([k, t]) => h('button', { type: 'button', class: k === c.prog ? 'aktif' : null, 'aria-pressed': String(k === c.prog),
+    d.PROGRAM_PPDB.length < 2 ? [] : d.PROGRAM_PPDB.filter(([k]) => !kunci || k === kunci).map(([k, t]) => h('button', { type: 'button', class: k === c.prog ? 'aktif' : null, 'aria-pressed': String(k === c.prog),
       onclick: () => { if (ST.program === k) return; if (ST.draf && drafBerubah(ctx()).length && !confirm('Perubahan jadwal belum disimpan. Pindah program?')) return; ST.program = k; tulis('kur-program', k); ST.draf = null; ST.gagal = {}; d.bersih(); gambar(); } },
       h('span', null, t), h('span', { class: 'jml' }, ST.data.kelas.filter(x => x.program === k).length))));
   const y0 = new Date().getFullYear();

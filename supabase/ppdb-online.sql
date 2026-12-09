@@ -296,22 +296,7 @@ grant execute on function public.peserta_tes() to authenticated;
 insert into public.peran (kode, nama, akses, urutan) values ('penguji', 'Tim Penilai PPDB', array['nilai_ppdb'], 30)
 on conflict (kode) do nothing;
 
--- ---------- 7. Menu website: tambahkan halaman Program Tahfizh & Program Takhassus ----------
--- Dua tautan ditambahkan di bagian atas submenu "Sekolah" (hanya sekali; isi menu lainnya tidak diubah).
-update public.konten k
-set data = jsonb_set(k.data, '{daftar}', (
-      select jsonb_agg(case when e->>'link' = '/sekolah.html'
-        then jsonb_set(e, '{sub}', $menu$[
-          {"link": "/program-tahfizh.html", "judul": "Program Tahfizh"},
-          {"link": "/program-takhassus.html", "judul": "Program Takhassus"}
-        ]$menu$::jsonb || coalesce(e->'sub', '[]'::jsonb))
-        else e end order by t.i)
-      from jsonb_array_elements(k.data->'daftar') with ordinality as t(e, i))),
-    diubah = now()
-where k.kunci = 'menu'
-  and jsonb_typeof(k.data->'daftar') = 'array'
-  and position('/program-tahfizh.html' in k.data::text) = 0
-  and exists (select 1 from jsonb_array_elements(k.data->'daftar') x where x->>'link' = '/sekolah.html');
+-- ---------- 7. (Dihapus: sekolah ini tidak memakai halaman Program Tahfizh/Takhassus) ----------
 
 -- ---------- 8. Berkas syarat lulus Tes Tahap Akhir (langkah 09) dan tagihan pembayaran ----------
 -- Daftar berkas bisa ditambah/dihapus di panel admin → Pendaftar PPDB → Berkas & tagihan.

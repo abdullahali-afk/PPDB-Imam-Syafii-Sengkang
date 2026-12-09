@@ -1,46 +1,24 @@
 {
-  "judul": "Visi & Misi Program Pendidikan",
+  "judul": "Program Pendidikan",
+  "pengantar": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang menyelenggarakan pendidikan pesantren umum jenjang SMP dan SMA.",
   "daftar": [
     {
       "foto": "",
-      "ikon": "📖",
-      "misi": [
-        "[Misi program — ubah di Panel Admin → Program & Kampus]"
-      ],
-      "nama": "Program Tahfizh",
-      "peta": "",
-      "visi": "[Visi program]",
-      "alamat": "[Alamat kampus], Sengkang, Kab. Wajo",
-      "kampus": "Kampus Sengkang",
-      "jenjang": [
-        "SMP",
-        "SMA"
-      ],
-      "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "ringkasan": "Program pembinaan hafalan Al-Qur'an terjadwal dengan target hafalan terukur, disertai kurikulum nasional.",
-      "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "nama_lengkap": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang Program Tahfizh"
-    },
-    {
-      "foto": "",
       "ikon": "📚",
-      "misi": [
-        "[Misi program — ubah di Panel Admin → Program & Kampus]"
-      ],
-      "nama": "Program Takhassus",
+      "misi": [],
+      "nama": "Pesantren Umum",
       "peta": "",
-      "visi": "[Visi program]",
-      "alamat": "[Alamat kampus], Sengkang, Kab. Wajo",
-      "kampus": "Kampus Sengkang",
+      "visi": "",
+      "alamat": "[Alamat pesantren], Sengkang, Kab. Wajo",
+      "kampus": "Sengkang",
       "jenjang": [
         "SMP",
         "SMA"
       ],
-      "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "ringkasan": "Program pendalaman ilmu syar'i dan bahasa Arab, tetap disertai pembinaan hafalan Al-Qur'an.",
-      "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
-      "nama_lengkap": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang Program Takhassus"
+      "ringkasan": "Pendidikan pesantren jenjang SMP dan SMA dengan pembinaan Al-Qur'an, bahasa Arab, dan akhlak.",
+      "nama_lengkap": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang",
+      "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
+      "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
     }
-  ],
-  "pengantar": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang menyelenggarakan dua program pendidikan untuk jenjang SMP dan SMA. [Ubah di Panel Admin → Program & Kampus]"
+  ]
 }

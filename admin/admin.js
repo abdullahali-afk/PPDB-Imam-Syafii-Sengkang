@@ -386,7 +386,7 @@ function daftarMedan(f, obj, kunci) {
   const sederhana = f.type !== 'object';
   // Daftar yang punya isian "Program" (fasilitas, ekstrakurikuler, unggulan, galeri, …) dipisah per program,
   // agar item Program Tahfizh dan Program Takhassus diisi sendiri-sendiri, tidak saling menimpa.
-  const fProg = !sederhana && (f.fields || []).find(x => x.name === 'program' && x.type === 'select');
+  const fProg = !SATU_PROGRAM && !sederhana && (f.fields || []).find(x => x.name === 'program' && x.type === 'select');
   const opsiProg = fProg ? (fProg.options || []) : [];
   const nilaiProg = (k) => k === 'kedua' ? (opsiProg.find(o => !/takh|tahf/i.test(o)) || '') : (opsiProg.find(o => kodeProgram(o) === k) || namaProgram(k));
   const kodeItem = (it) => { const k = kodeProgram(it && it.program); return k === 'takhassus' || k === 'tahfizh' ? k : 'kedua'; };
@@ -441,7 +441,7 @@ function daftarMedan(f, obj, kunci) {
         const lencana = fProg ? h('span', { class: 'lencana-prog' }) : null;
         const isiLencana = () => { if (lencana) { const k = kodeItem(item); lencana.textContent = k === 'kedua' ? 'Kedua program' : namaProgram(k).replace('Program ', ''); lencana.className = 'lencana-prog lp-' + k; } };
         isiLencana();
-        const isian = (f.fields || []).map(x => medan(x === fProg && !kunciItem ? fProgSaya : x, item, kunci));
+        const isian = (f.fields || []).filter(x => !(SATU_PROGRAM && x.name === 'program' && x.type === 'select')).map(x => medan(x === fProg && !kunciItem ? fProgSaya : x, item, kunci));
         const badan = kunciItem ? h('fieldset', { class: 'badan-item terkunci', disabled: true }, ...isian) : h('div', { class: 'badan-item' }, ...isian);
         badan.addEventListener('input', () => { jd.textContent = (p + 1) + '. ' + judul(); isiTandaFoto(); });
         badan.addEventListener('change', () => { isiLencana(); isiTandaFoto(); });
@@ -795,7 +795,7 @@ async function halamanPengguna() {
   const linkDaftar = location.href.split('#')[0];
   const tbody = h('tbody');
   // Kolom program_ppdb ada setelah ppdb-online.sql versi terbaru dijalankan
-  const adaProgram = (org || []).some(p => p && 'program_ppdb' in p);
+  const adaProgram = !SATU_PROGRAM && (org || []).some(p => p && 'program_ppdb' in p);
   const pilihProgramAkun = (v) => h('select', { title: 'Program yang boleh dikelola akun ini (data PPDB, isi website, dan Bidang Kurikulum)' },
     [['', 'Semua program'], ...PROGRAM_PPDB].map(([k, t]) => h('option', { value: k, selected: (v || '') === k }, t)));
   (org || []).forEach(p => {
@@ -1317,11 +1317,15 @@ function catatanPengaturanBersama(apa) {
 function bacaIngat(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function tulisIngat(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* abaikan */ } }
 // Data pendaftar dipisah per program; SMP & SMA dalam satu program digabung (jenjang tetap bisa disaring).
-const PROGRAM_PPDB = [['takhassus', 'Program Takhassus'], ['tahfizh', 'Program Tahfizh']];
+// Sekolah ini hanya punya satu program (pesantren umum): saklar per program disembunyikan.
+// Kode internal 'tahfizh' dipakai sebagai satu-satunya program Bidang Kurikulum (tabel ag_* menyimpan kode ini).
+const SATU_PROGRAM = true;
+const PROGRAM_PPDB = SATU_PROGRAM ? [['tahfizh', 'Pesantren Umum']] : [['takhassus', 'Program Takhassus'], ['tahfizh', 'Program Tahfizh']];
 const kodeProgram = (nama) => { const t = String(nama || '').toLowerCase(); return /takh/.test(t) ? 'takhassus' : /tahf/.test(t) ? 'tahfizh' : t ? 'lain' : 'belum'; };
 // semua: baris pendaftar (berisi .program); ubah(): dipanggil saat program diganti; perluCek(x): penanda pekerjaan yang menunggu (opsional)
 function saklarProgram(semua, ubah, perluCek) {
   const kunci = programSaya(); // akun khusus satu program: hanya program itu (+ yang belum memilih)
+  if (SATU_PROGRAM) return { el: h('div', { hidden: true }), gambar: () => {}, cocok: () => true, kode: () => 'semua' };
   let aktif = kunci || bacaIngat('program-ppdb');
   if (!['takhassus', 'tahfizh', 'belum', 'semua'].includes(aktif)) aktif = 'takhassus';
   const cocok = (x, k) => k === 'semua' || kodeProgram(x.program) === k;

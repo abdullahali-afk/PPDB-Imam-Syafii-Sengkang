@@ -1,13 +1,13 @@
 ---
 layout: default
 title: Program & Sekolah
-description: Program Tahfizh (Kampus Sukamaju) dan Program Takhassus (Kampus Asal Mula) untuk jenjang SMP dan SMA Imam As-Syafi’i Sengkang, Sengkang.
+description: Program pendidikan pesantren umum jenjang SMP dan SMA Imam As-Syafi’i Sengkang.
 ---
 {%- assign s = site.data.sekolah -%}{%- assign pp = site.data.program_pendidikan -%}
-{% include hero.html judul="Program & Sekolah" sub="Dua program pendidikan untuk jenjang SMP dan SMA" %}
+{% include hero.html judul="Program & Sekolah" sub="Pendidikan pesantren umum untuk jenjang SMP dan SMA" %}
 {%- if pp.daftar.size > 0 %}
 <section id="program-kampus"><div class="wadah">
-  {% include judul.html k="Program Pendidikan" t="Pilih Program, Pilih Kampus" %}
+  {% include judul.html k="Program Pendidikan" t="Pesantren Umum SMP &amp; SMA" %}
   <div class="grid g2">{% for p in pp.daftar %}{% include kartu-program.html p=p %}{% endfor %}</div>
 </div></section>
 {%- endif %}
