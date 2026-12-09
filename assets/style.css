@@ -548,3 +548,5 @@ footer .sosmed a{display:grid;place-items:center;color:#fff}
 
 /* Motif geometris Islami juga di kaki halaman */
 footer{background-image:url("motif.png");background-size:245px 245px}
+/* Lompat ke bagian (#smp, #sma, …) tidak tertutup kepala yang menempel */
+section[id],[id].jenjang{scroll-margin-top:96px}
