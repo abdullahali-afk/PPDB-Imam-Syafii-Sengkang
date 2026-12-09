@@ -61,7 +61,7 @@ a{color:var(--hijau)}
 }
 
 /* Hero */
-.pola{background-color:var(--hijau);background-image:url("motif.png");background-size:245px 245px;background-repeat:repeat}
+.pola{background-color:var(--hijau);background-image:url("motif.png");background-size:140px 140px;background-repeat:repeat}
 .hero{color:#fff;padding:90px 0 100px;text-align:center}
 .hero .arab{font-size:1.8rem;color:var(--mint);margin-bottom:10px}
 .hero h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.2;margin-bottom:14px}
@@ -343,7 +343,7 @@ footer .sosmed a{display:grid;place-items:center;color:#fff}
 .menu>li>a.tombol-ppdb{background:var(--emas);margin-left:6px}
 .menu>li>a.tombol-ppdb:hover,.menu>li>a.tombol-ppdb.aktif{background:#d9652a;border-bottom-color:#fff}
 @media (min-width:981px){.menu>li:last-child .sub{left:auto;right:0}}
-.slide.pola{background-size:245px 245px}
+.slide.pola{background-size:140px 140px}
 
 /* Visi & misi program pendidikan */
 #visi-misi-program .kartu-program,#visi-misi-program{scroll-margin-top:120px}
@@ -547,6 +547,6 @@ footer .sosmed a{display:grid;place-items:center;color:#fff}
 }
 
 /* Motif geometris Islami juga di kaki halaman */
-footer{background-image:url("motif.png");background-size:245px 245px}
+footer{background-image:url("motif.png");background-size:140px 140px}
 /* Lompat ke bagian (#smp, #sma, …) tidak tertutup kepala yang menempel */
 section[id],[id].jenjang{scroll-margin-top:96px}
