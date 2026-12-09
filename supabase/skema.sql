@@ -14,7 +14,7 @@ create table if not exists public.peran (
 
 insert into public.peran (kode, nama, akses, urutan) values
   ('admin',    'Admin',                 array['*'], 0),
-  ('guru',     'Guru',                  array['berita','galeri','video'], 10),
+  ('guru',     'Guru',                  array['aplikasi_guru'], 10),
   ('pegawai',  'Pegawai / Staf TU',     array['berita','galeri','ppdb','download'], 20),
   ('menunggu', 'Menunggu persetujuan',  '{}', 99)
 on conflict (kode) do nothing;
