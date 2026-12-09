@@ -6,7 +6,7 @@ description: "SMP-SMA Imam Syafi’i Sengkang: Penerimaan Peserta Didik Baru (PP
 {%- assign s = site.data.sekolah -%}{%- assign br = site.data.beranda -%}{%- assign d = site.data.ppdb -%}
 <section class="slider" aria-label="Banner utama">
   {% for h in br.hero %}
-  <div class="slide{% if forloop.first %} aktif{% endif %}{% if h.foto == "" or h.foto == nil %} pola{% endif %}"{% if h.foto and h.foto != "" %} style="background-image:linear-gradient(rgba(4,74,47,.72),rgba(4,74,47,.78)),url('{{ h.foto | relative_url }}')"{% endif %}>
+  <div class="slide{% if forloop.first %} aktif{% endif %}{% if h.foto == "" or h.foto == nil %} pola{% endif %}"{% if h.foto and h.foto != "" %} style="background-image:linear-gradient(rgba(42,110,36,.72),rgba(42,110,36,.78)),url('{{ h.foto | relative_url }}')"{% endif %}>
     <div class="wadah">
       {% if h.judul_arab and h.judul_arab != "" %}<p class="arab">{{ h.judul_arab }}</p>{% endif %}
       {% if forloop.first %}<h1>{{ h.judul }}</h1>{% else %}<h2 class="judul-slide">{{ h.judul }}</h2>{% endif %}

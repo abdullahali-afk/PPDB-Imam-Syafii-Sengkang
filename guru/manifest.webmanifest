@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#076d45",
-  "theme_color": "#076d45",
+  "background_color": "#3d9b35",
+  "theme_color": "#3d9b35",
   "icons": [
     { "src": "../assets/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "../assets/ikon-aplikasi-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
