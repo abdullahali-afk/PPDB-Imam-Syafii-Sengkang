@@ -1,6 +1,5 @@
 {
   "judul": "Visi & Misi Program Pendidikan",
-  "pengantar": "SMP-SMA Imam Syafi'i Sengkang menyelenggarakan dua program pendidikan untuk jenjang SMP dan SMA. [Ubah di Panel Admin → Program & Kampus]",
   "daftar": [
     {
       "foto": "",
@@ -17,10 +16,10 @@
         "SMP",
         "SMA"
       ],
+      "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
       "ringkasan": "Program pembinaan hafalan Al-Qur'an terjadwal dengan target hafalan terukur, disertai kurikulum nasional.",
-      "nama_lengkap": "SMP-SMA Imam Syafi'i Sengkang Program Tahfizh",
-      "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
-      "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
+      "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
+      "nama_lengkap": "SMP-SMA Imam Syafi'i Sengkang Program Tahfizh"
     },
     {
       "foto": "",
@@ -37,10 +36,11 @@
         "SMP",
         "SMA"
       ],
+      "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
       "ringkasan": "Program pendalaman ilmu syar'i dan bahasa Arab, tetap disertai pembinaan hafalan Al-Qur'an.",
-      "nama_lengkap": "SMP-SMA Imam Syafi'i Sengkang Program Takhassus",
-      "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
-      "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
+      "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20kampus%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
+      "nama_lengkap": "SMP-SMA Imam Syafi'i Sengkang Program Takhassus"
     }
-  ]
+  ],
+  "pengantar": "SMP-SMA Imam Syafi'i Sengkang menyelenggarakan dua program pendidikan untuk jenjang SMP dan SMA. [Ubah di Panel Admin → Program & Kampus]"
 }

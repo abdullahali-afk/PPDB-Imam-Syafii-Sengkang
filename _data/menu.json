@@ -103,6 +103,12 @@
       "tombol": false
     },
     {
+      "sub": [],
+      "link": "/artikel.html",
+      "judul": "Artikel",
+      "tombol": false
+    },
+    {
       "sub": [
         {
           "link": "/pendaftaran/",

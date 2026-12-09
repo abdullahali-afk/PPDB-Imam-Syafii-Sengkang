@@ -4,24 +4,24 @@
     "npsn": "[NPSN]",
     "peta": "",
     "alamat": "[Alamat sekolah], Sengkang, Kab. Wajo",
+    "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20sekolah%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
     "akreditasi": "[-]",
     "keterangan": "Untuk lulusan SMP/MTs sederajat.",
+    "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20sekolah%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
     "kepala_sekolah": "[Nama Kepala SMA]",
-    "target_hafalan": "[target hafalan]",
-    "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
-    "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
+    "target_hafalan": "[target hafalan]"
   },
   "smp": {
     "nama": "SMP Imam Syafi'i Sengkang",
     "npsn": "[NPSN]",
     "peta": "",
     "alamat": "[Alamat sekolah], Sengkang, Kab. Wajo",
+    "peta_link": "https://www.google.com/maps/search/?api=1&query=%5BAlamat%20sekolah%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
     "akreditasi": "[-]",
     "keterangan": "Untuk lulusan SD/MI sederajat.",
+    "peta_embed": "https://www.google.com/maps?output=embed&z=17&q=%5BAlamat%20sekolah%5D%2C%20Sengkang%2C%20Kab.%20Wajo",
     "kepala_sekolah": "[Nama Kepala SMP]",
-    "target_hafalan": "[target hafalan]",
-    "peta_embed": "https://www.google.com/maps?output=embed&z=14&q=Sengkang%2C+Wajo%2C+Sulawesi+Selatan",
-    "peta_link": "https://www.google.com/maps/search/?api=1&query=Sengkang%2C+Wajo"
+    "target_hafalan": "[target hafalan]"
   },
   "misi": [
     "[Misi 1 — ubah di Panel Admin → Data Sekolah & Kontak]",
