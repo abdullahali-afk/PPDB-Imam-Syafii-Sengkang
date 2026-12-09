@@ -125,16 +125,15 @@
   {%- else %}
   <a href="{{ '/' | relative_url }}" class="logo"><img src="{{ idt_logo | relative_url }}" alt="Logo {{ s.nama_singkat | escape }}" width="64" height="64"><span><b>{{ idt_nama }}</b>{% if idt.keterangan != "" %}<small>{{ idt.keterangan | default: "SMP & SMA" }}</small>{% endif %}</span></a>
   {%- endif %}
+  <nav class="menu-bar" aria-label="Menu utama">
+    {% include menu.html %}
+    <a href="{{ '/cari.html' | relative_url }}" class="cari-hp">🔍 Cari</a>
+  </nav>
   <div class="aksi-kepala">
-    <form action="{{ '/cari.html' | relative_url }}" class="cari-kepala" role="search"><input name="q" type="search" placeholder="Cari..." aria-label="Cari"><button aria-label="Cari">🔍</button></form>
-    <a href="{{ pt_daftar | escape }}" class="btn btn-emas btn-kecil">Daftar Sekarang</a>
+    <a href="{{ '/cari.html' | relative_url }}" class="cari-ikon" aria-label="Cari" title="Cari"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
   </div>
   <button class="burger" aria-label="Buka menu">☰</button>
 </div></header>
-<nav class="menu-bar" aria-label="Menu utama"><div class="wadah">
-  {% include menu.html %}
-  <a href="{{ '/cari.html' | relative_url }}" class="cari-hp">🔍 Cari</a>
-</div></nav>
 <main>
 {{ content }}
 </main>
