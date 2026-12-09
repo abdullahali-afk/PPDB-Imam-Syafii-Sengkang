@@ -44,14 +44,6 @@
     {
       "sub": [
         {
-          "link": "/sekolah.html#smp",
-          "judul": "Tingkat SMP"
-        },
-        {
-          "link": "/sekolah.html#sma",
-          "judul": "Tingkat SMA"
-        },
-        {
           "link": "/sekolah.html#ekskul",
           "judul": "Ekstrakurikuler"
         }
