@@ -61,7 +61,7 @@ a{color:var(--hijau)}
 }
 
 /* Hero */
-.pola{background-color:var(--hijau);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23a1d5b5' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M30 0l8.8 21.2L60 30l-21.2 8.8L30 60l-8.8-21.2L0 30l21.2-8.8z'/%3E%3Ccircle cx='30' cy='30' r='9'/%3E%3C/g%3E%3C/svg%3E")}
+.pola{background-color:var(--hijau);background-image:url("motif.png");background-size:245px 245px;background-repeat:repeat}
 .hero{color:#fff;padding:90px 0 100px;text-align:center}
 .hero .arab{font-size:1.8rem;color:var(--mint);margin-bottom:10px}
 .hero h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.2;margin-bottom:14px}
@@ -343,7 +343,7 @@ footer .sosmed a{display:grid;place-items:center;color:#fff}
 .menu>li>a.tombol-ppdb{background:var(--emas);margin-left:6px}
 .menu>li>a.tombol-ppdb:hover,.menu>li>a.tombol-ppdb.aktif{background:#d9652a;border-bottom-color:#fff}
 @media (min-width:981px){.menu>li:last-child .sub{left:auto;right:0}}
-.slide.pola{background-size:auto}
+.slide.pola{background-size:245px 245px}
 
 /* Visi & misi program pendidikan */
 #visi-misi-program .kartu-program,#visi-misi-program{scroll-margin-top:120px}
@@ -545,3 +545,6 @@ footer .sosmed a{display:grid;place-items:center;color:#fff}
   .kepala-situs .menu .panah::after{display:none}
   .kepala-situs .menu>li>a.tombol-ppdb{margin:8px 0 0;border-radius:6px;text-align:center}
 }
+
+/* Motif geometris Islami juga di kaki halaman */
+footer{background-image:url("motif.png");background-size:245px 245px}
