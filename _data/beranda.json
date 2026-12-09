@@ -4,7 +4,7 @@
       "sub": "Penerimaan Peserta Didik Baru jenjang SMP dan SMA. Daftar online, pantau seleksi, dan lihat pengumuman dari dashboard.",
       "foto": "",
       "link": "/ppdb.html",
-      "judul": "Selamat Datang di Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang",
+      "judul": "Selamat Datang di SMP-SMA Imam Syafi'i Sengkang",
       "tombol": "DAFTAR SEKARANG",
       "judul_arab": "أَهْلًا وَسَهْلًا وَمَرْحَبًا بِكُمْ"
     }
@@ -37,7 +37,7 @@
       "isi": "",
       "ikon": "",
       "link": "/profil.html",
-      "judul": "Tentang Imam As-Syafi'i"
+      "judul": "Tentang Imam Syafi'i"
     },
     {
       "isi": "",
@@ -59,7 +59,7 @@
     }
   ],
   "capaian": {
-    "teks": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang terus berkembang dalam membina generasi Qur'ani di Sengkang.",
+    "teks": "SMP-SMA Imam Syafi'i Sengkang terus berkembang dalam membina generasi Qur'ani di Sengkang.",
     "judul": "Capaian Kami"
   },
   "layanan": [
@@ -88,7 +88,7 @@
   "call_center": [
     {
       "nomor": "[nomor WA panitia]",
-      "bagian": "Panitia PPDB Imam As-Syafi'i Sengkang"
+      "bagian": "Panitia PPDB Imam Syafi'i Sengkang"
     }
   ]
 }

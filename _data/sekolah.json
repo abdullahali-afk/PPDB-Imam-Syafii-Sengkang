@@ -1,6 +1,6 @@
 {
   "sma": {
-    "nama": "SMA Imam As-Syafi'i Sengkang",
+    "nama": "SMA Imam Syafi'i Sengkang",
     "npsn": "[NPSN]",
     "peta": "",
     "alamat": "[Alamat sekolah], Sengkang, Kab. Wajo",
@@ -12,7 +12,7 @@
     "target_hafalan": "[target hafalan]"
   },
   "smp": {
-    "nama": "SMP Imam As-Syafi'i Sengkang",
+    "nama": "SMP Imam Syafi'i Sengkang",
     "npsn": "[NPSN]",
     "peta": "",
     "alamat": "[Alamat sekolah], Sengkang, Kab. Wajo",
@@ -41,7 +41,7 @@
   "telepon": "[nomor telepon]",
   "yayasan": "[Nama Yayasan]",
   "whatsapp": "62[nomor WA panitia]",
-  "deskripsi": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang: sekolah Islam jenjang SMP dan SMA di Sengkang, Kabupaten Wajo, Sulawesi Selatan.",
+  "deskripsi": "SMP-SMA Imam Syafi'i Sengkang: sekolah Islam jenjang SMP dan SMA di Sengkang, Kabupaten Wajo, Sulawesi Selatan.",
   "kontak_wa": [
     {
       "nama": "Panitia PPDB",
@@ -64,7 +64,7 @@
   ],
   "jam_kantor": "Senin – Sabtu, 08.00 – 16.00 WITA",
   "foto_sekolah": "",
-  "nama_lengkap": "Pesantren Al-Qur'an dan Bahasa Arab Imam As-Syafi'i Sengkang",
-  "nama_singkat": "Imam As-Syafi'i Sengkang",
+  "nama_lengkap": "SMP-SMA Imam Syafi'i Sengkang",
+  "nama_singkat": "Imam Syafi'i Sengkang",
   "tahun_berdiri": "[tahun]"
 }
